@@ -168,6 +168,10 @@
         label: 'Admin Penggajian & THR',
         badgeClass: 'bg-violet-100 text-violet-800'
       },
+      admin_arsip: {
+        label: 'Admin Arsip Digital',
+        badgeClass: 'bg-sky-100 text-sky-700'
+      },
       viewer: {
         label: 'Pengawas / Auditor (Hanya Lihat)',
         badgeClass: 'bg-slate-200 text-slate-700'
@@ -220,11 +224,15 @@
       dashScope: 'all',
       dashYear: '',
       loginTab: 'mahasiswa',
-      filter: { jenis: '', fakultas: '', jurusan: '', status: '', masterStatus: '', masterProdi: '', q: '', ijazahQ: '', ijazahJurusan: '', kwitansiQ: '', roleQ: '', roleMhsQ: '', gajiQ: '', gajiAgama: '', gajiJabatan: '', gajiMasterQ: '', gajiMasterAgama: '', gajiMasterJabatan: '' },
+      filter: { jenis: '', fakultas: '', jurusan: '', status: '', masterStatus: '', masterProdi: '', q: '', ijazahQ: '', ijazahJurusan: '', kwitansiQ: '', roleQ: '', roleMhsQ: '', gajiQ: '', gajiAgama: '', gajiJabatan: '', gajiMasterQ: '', gajiMasterAgama: '', gajiMasterJabatan: '', arsipQ: '', arsipTahun: '', arsipStatus: '' },
       sort: { master: 'nama_asc', ijazah: 'nama_asc', verifikasi: 'nama_asc', kwitansi: 'nama_asc', laporan: 'nama_asc' },
-      page: { master: 1, ijazah: 1, kwitansi: 1, laporan: 1, roleMhs: 1, gajiRekap: 1, gajiMaster: 1 },
-      pageSize: { master: 25, ijazah: 25, kwitansi: 25, laporan: 25, roleMhs: 25, gajiRekap: 25, gajiMaster: 25 },
+      page: { master: 1, ijazah: 1, kwitansi: 1, laporan: 1, roleMhs: 1, gajiRekap: 1, gajiMaster: 1, arsip: 1 },
+      pageSize: { master: 25, ijazah: 25, kwitansi: 25, laporan: 25, roleMhs: 25, gajiRekap: 25, gajiMaster: 25, arsip: 25 },
       selected: { master: [], ijazah: [], verifikasi: [], kwitansi: [], laporan: [], gaji: [] },
+      sidebarMode: 'utama',
+      arsipSubTab: 'dashboard',
+      arsipKategoriId: '',
+      _arsipSetupMissing: false,
       gajiSubTab: 'rekap',
       gajiPeriodeId: '',
       _gajiSetupMissing: false,
@@ -250,7 +258,9 @@
       ijazah: [],
       pegawaiGaji: [],
       gajiPeriode: [],
-      gajiRincian: []
+      gajiRincian: [],
+      arsipKategori: [],
+      arsipDokumen: []
     };
 
     // Seed Data Minimalis (HANYA AKTIF SAAT IS_PREVIEW === true)
@@ -261,7 +271,8 @@
         { id: 'adm3', email: 'wisuda@kampus.ac.id', nama: 'Staf B (Validasi Wisuda)', role: 'admin_wisuda', roles: ['admin_wisuda'], aktif: true, password: '123', created_by: 'mahakuasa@kampus.ac.id' },
         { id: 'adm4', email: 'ijazah@kampus.ac.id', nama: 'Staf C (Admin Ijazah)', role: 'admin_ijazah', roles: ['admin_ijazah'], aktif: true, password: '123', created_by: 'mahakuasa@kampus.ac.id' },
         { id: 'adm5', email: 'daniel@kampus.ac.id', nama: 'Daniel (Wisuda & Ijazah)', role: 'admin_wisuda', roles: ['admin_wisuda', 'admin_ijazah'], aktif: true, password: '123', created_by: 'mahakuasa@kampus.ac.id' },
-        { id: 'adm6', email: 'gaji@kampus.ac.id', nama: 'Bendahara Gaji Struktural', role: 'admin_gaji', roles: ['admin_gaji'], aktif: true, password: '123', created_by: 'mahakuasa@kampus.ac.id' }
+        { id: 'adm6', email: 'gaji@kampus.ac.id', nama: 'Bendahara Gaji Struktural', role: 'admin_gaji', roles: ['admin_gaji'], aktif: true, password: '123', created_by: 'mahakuasa@kampus.ac.id' },
+        { id: 'adm7', email: 'arsip@kampus.ac.id', nama: 'Staf D (Admin Arsip Digital)', role: 'admin_arsip', roles: ['admin_arsip'], aktif: true, password: '123', created_by: 'mahakuasa@kampus.ac.id' }
       ];
       state.tarif = [
         { id: 'tf1', fakultas: 'Fakultas Teknik', jurusan: 'Teknik Mesin', tarif_pembangunan: 4500000, tarif_wisuda: 2500000, tarif_ijazah: 500000 },
@@ -304,6 +315,22 @@
         { id: 'gr6', periode_id: 'gp2', pegawai_id: 'pg4', urutan: 2, nama: 'Winda Woro Mahmudah, S.Pd., M.Pd', jabatan: 'Staf FKIP', nidn: '', agama: 'Muslim', is_bpjs_baris: false, gaji_pokok: 0, tunjangan_jabatan: 0, tunjangan_papua: 0, kelebihan_mengajar: 0, restitusi_pengobatan: 0, pph: 0, thr: 1250000, angsuran_pinjaman: 0, insentive: 0, transportasi: 0, potongan_pensiun: 0, potongan_kesehatan: 0, retur_beasiswa: 0, penerimaan_netto: 1250000, catatan: 'THR Idul Fitri' }
       ];
       state.gajiPeriodeId = 'gp1';
+      state.arsipKategori = [
+        { id: 'ak1', nama: 'SK', ikon: 'file-badge', urutan: 1, aktif: true },
+        { id: 'ak2', nama: 'Surat Tugas', ikon: 'file-check-2', urutan: 2, aktif: true },
+        { id: 'ak3', nama: 'SOP', ikon: 'list-checks', urutan: 3, aktif: true },
+        { id: 'ak4', nama: 'Berita Acara', ikon: 'file-text', urutan: 4, aktif: true },
+        { id: 'ak5', nama: 'Daftar Hadir', ikon: 'clipboard-list', urutan: 5, aktif: true },
+        { id: 'ak6', nama: 'Pedoman', ikon: 'book-open', urutan: 6, aktif: true },
+        { id: 'ak7', nama: 'Surat Masuk', ikon: 'inbox', urutan: 7, aktif: true },
+        { id: 'ak8', nama: 'Surat Keluar', ikon: 'send', urutan: 8, aktif: true },
+        { id: 'ak9', nama: 'SPJ / LPJ', ikon: 'receipt', urutan: 9, aktif: true }
+      ];
+      state.arsipDokumen = [
+        { id: 'ad1', kategori_id: 'ak1', judul: 'SK Pengangkatan Panitia Wisuda 2026', nomor_surat: '012/USWIM/SK/XI/2026', tanggal_surat: '2026-11-05', tahun: 2026, pengunggah: 'Admin Pusat', nidn: '', file_url: 'https://drive.google.com/file/d/1ExampleSKWisuda/view', keterangan: 'SK Rektor tentang Panitia Wisuda', status_verifikasi: 'terverifikasi', catatan_verif: '', diverifikasi_oleh: 'mahakuasa@kampus.ac.id', created_at: '2026-11-05T08:00:00Z' },
+        { id: 'ad2', kategori_id: 'ak6', judul: 'Pedoman Pengelolaan Keuangan Kampus', nomor_surat: '003/USWIM/PED/X/2026', tanggal_surat: '2026-10-15', tahun: 2026, pengunggah: 'Staf D (Admin Arsip Digital)', nidn: '', file_url: 'https://drive.google.com/file/d/1ExamplePedoman/view', keterangan: 'Pedoman resmi BAUK', status_verifikasi: 'terverifikasi', catatan_verif: '', diverifikasi_oleh: 'mahakuasa@kampus.ac.id', created_at: '2026-10-15T09:00:00Z' },
+        { id: 'ad3', kategori_id: 'ak9', judul: 'SPJ Realisasi Gaji Struktural November 2026', nomor_surat: '045/BAUK/SPJ/XII/2026', tanggal_surat: '2026-12-01', tahun: 2026, pengunggah: 'Bendahara Gaji Struktural', nidn: '', file_url: 'https://drive.google.com/file/d/1ExampleSPJNov/view', keterangan: 'Menunggu verifikasi arsip', status_verifikasi: 'menunggu', catatan_verif: '', diverifikasi_oleh: '', created_at: '2026-12-01T10:00:00Z' }
+      ];
     }
 
     // ==========================================
@@ -319,7 +346,7 @@
     const slugSingkatan = () => instSingkatan().replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'USWIM';
     const displayAdminNama = s => String(s ?? 'Admin').replace(/\bMahakuasa\b/gi, 'Super Admin');
 
-    const ROLE_ORDER = ['mahakuasa', 'admin_pembangunan', 'admin_wisuda', 'admin_ijazah', 'admin_gaji', 'viewer'];
+    const ROLE_ORDER = ['mahakuasa', 'admin_pembangunan', 'admin_wisuda', 'admin_ijazah', 'admin_gaji', 'admin_arsip', 'viewer'];
     function normalizeRoles(input, fallback = '') {
       let arr = [];
       if (Array.isArray(input)) arr = input;
@@ -342,6 +369,8 @@
     const canManageSettings = () => isMahakuasa();
     const canViewGaji = () => state.role === 'admin' && (isMahakuasa() || getMyRoles().includes('admin_gaji') || getMyRoles().includes('viewer'));
     const canEditGaji = () => state.role === 'admin' && (isMahakuasa() || getMyRoles().includes('admin_gaji'));
+    const canViewArsip = () => state.role === 'admin';
+    const canEditArsip = () => state.role === 'admin' && (isMahakuasa() || getMyRoles().includes('admin_arsip'));
 
     function canEditJenis(jenis = 'pembangunan') {
       if (state.role !== 'admin') return false;
@@ -843,8 +872,15 @@
         } else {
           queries.push(Promise.resolve(null), Promise.resolve(null), Promise.resolve(null));
         }
+        queries.push(fetchAllRows('arsip_kategori', 'urutan', true, true));
+        queries.push(fetchAllRows('arsip_dokumen', 'created_at', false, true));
 
-        const [mData, tData, pData, trfData, ijzData, admsData, credsData, pgMasterRes, gPerRes, gRinRes] = await Promise.all(queries);
+        const [mData, tData, pData, trfData, ijzData, admsData, credsData, pgMasterRes, gPerRes, gRinRes, akRes, adRes] = await Promise.all(queries);
+        if (akRes) {
+          state._arsipSetupMissing = Boolean(akRes._missing || adRes?._missing);
+          state.arsipKategori = (akRes.rows || []).sort((a, b) => Number(a.urutan || 0) - Number(b.urutan || 0));
+          state.arsipDokumen = adRes?.rows || [];
+        }
         if (pgMasterRes) {
           state._gajiSetupMissing = Boolean(pgMasterRes._missing || gPerRes?._missing || gRinRes?._missing);
           state.pegawaiGaji = pgMasterRes.rows || [];
@@ -931,7 +967,8 @@
           <button onclick="quickLogin('admin_pembangunan')" class="py-2 px-3 rounded-xl bg-[#1E6F73] text-white text-xs font-semibold">Admin Pembangunan</button>
           <button onclick="quickLogin('admin_wisuda')" class="py-2 px-3 rounded-xl bg-indigo-600 text-white text-xs font-semibold">Admin Wisuda</button>
           <button onclick="quickLogin('admin_gaji')" class="py-2 px-3 rounded-xl bg-violet-600 text-white text-xs font-semibold">Admin Gaji &amp; THR</button>
-          <button onclick="quickLogin('daniel@kampus.ac.id')" class="col-span-2 py-2 px-3 rounded-xl bg-amber-600 text-white text-xs font-semibold">Multi-Role (Daniel)</button>
+          <button onclick="quickLogin('admin_arsip')" class="py-2 px-3 rounded-xl bg-sky-600 text-white text-xs font-semibold">Admin Arsip Digital</button>
+          <button onclick="quickLogin('daniel@kampus.ac.id')" class="py-2 px-3 rounded-xl bg-amber-600 text-white text-xs font-semibold">Multi-Role (Daniel)</button>
           <button onclick="quickLogin('mahasiswa')" class="col-span-2 py-2 px-3 rounded-xl bg-[#C4E833] text-slate-900 text-xs font-bold">Demo Mahasiswa</button>
         </div>
       </div>` : ''}
@@ -970,7 +1007,16 @@
         { id: 'mhs_rekening', label: 'Rekening Kampus', short: 'Rekening', icon: 'landmark', badge: 0 },
         { id: 'mhs_profil', label: 'Profil & Sandi', short: 'Profil', icon: 'user-cog', badge: 0 }
       ];
+      const isArsipMode = state.role === 'admin' && state.sidebarMode === 'arsip';
+      const arsipPend = (state.arsipDokumen || []).filter(d => d.status_verifikasi === 'menunggu').length;
+      const arsipCats = (state.arsipKategori || []).filter(k => k.aktif !== false).sort((a, b) => Number(a.urutan || 0) - Number(b.urutan || 0));
       const menus = state.role === 'admin' ? adminMenus : mhsMenus;
+      const mobileMenus = isArsipMode ? [
+        { id: 'arsip_dash', label: 'Dashboard', short: 'Arsip', icon: 'layout-dashboard', badge: 0, fn: `openArsipView('dashboard')` },
+        { id: 'arsip_verif', label: 'Verifikasi', short: 'Verif', icon: 'check-circle-2', badge: arsipPend, fn: `openArsipView('verifikasi')` },
+        { id: 'arsip_all', label: 'Semua File', short: 'Folder', icon: 'folder-open', badge: 0, fn: `openArsipView('folder','')` },
+        { id: 'back_utama', label: 'Menu Utama', short: 'Utama', icon: 'arrow-left-right', badge: 0, fn: `switchSidebarMode('utama')` }
+      ] : menus.map(m => ({ ...m, fn: `switchTab('${m.id}')` }));
       const profileName = displayAdminNama(state.user?.nama || (state.role === 'admin' ? 'Admin' : 'Mahasiswa'));
       const profileRoleText = state.role === 'admin' ? roleLabel(getMyRoles()) : ('NIM: ' + (state.user?.nim || '-'));
       const profileSubText = state.role === 'admin' ? (state.user?.email || '') : (state.user?.jurusan || '');
@@ -988,14 +1034,46 @@
           <div class="text-[11px] text-slate-400 font-medium truncate" title="${escAttr(instYayasan())}">${escHtml(instYayasan())}</div>
         </div>
       </div>
-      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 mb-2">Menu Utama</div>
+      <div class="flex items-center justify-between gap-2 px-3 mb-2.5">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">${isArsipMode ? 'Arsip Digital' : 'Menu Utama'}</span>
+        ${state.role === 'admin' ? `<div class="inline-flex p-0.5 rounded-lg bg-slate-100 border border-slate-200 text-[10px] font-bold shrink-0">
+          <button onclick="switchSidebarMode('utama')" class="px-2 py-0.5 rounded-md transition ${!isArsipMode ? 'bg-[#1E6F73] text-white shadow-sm' : 'text-slate-500 hover:text-slate-800'}">Utama</button>
+          <button onclick="switchSidebarMode('arsip')" class="px-2 py-0.5 rounded-md transition inline-flex items-center gap-1 ${isArsipMode ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800'}">Arsip${arsipPend > 0 ? `<span class="px-1 rounded-full bg-amber-400 text-slate-900 text-[9px] font-extrabold">${arsipPend}</span>` : ''}</button>
+        </div>` : ''}
+      </div>
+      ${isArsipMode ? `
+      <nav class="space-y-1">
+        <button onclick="openArsipView('dashboard')" class="w-full flex items-center justify-between px-3 py-2.5 text-[13px] font-semibold rounded-2xl transition ${state.tab === 'arsip' && state.arsipSubTab === 'dashboard' ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'}">
+          <span class="flex items-center gap-2.5"><i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i><span>Dashboard Arsip</span></span>
+        </button>
+        <button onclick="openArsipView('verifikasi')" class="w-full flex items-center justify-between px-3 py-2.5 text-[13px] font-semibold rounded-2xl transition ${state.tab === 'arsip' && state.arsipSubTab === 'verifikasi' ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'}">
+          <span class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i><span>Antrean Verifikasi</span></span>
+          ${arsipPend > 0 ? `<span class="px-2 py-0.5 text-[10px] rounded-full bg-[#FBA96C] text-slate-900 font-extrabold">${arsipPend}</span>` : ''}
+        </button>
+      </nav>
+      <div class="flex items-center justify-between px-3 mt-5 mb-2">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Kategori Arsip</span>
+        ${canEditArsip() ? `<button onclick="openArsipKategoriModal()" class="text-[11px] font-extrabold text-blue-600 hover:underline">+ Baru</button>` : ''}
+      </div>
+      <nav class="space-y-1">
+        ${arsipCats.map(k => {
+          const cnt = (state.arsipDokumen || []).filter(d => d.kategori_id === k.id).length;
+          const activeCat = state.tab === 'arsip' && state.arsipSubTab === 'folder' && state.arsipKategoriId === k.id;
+          return `<button onclick="openArsipView('folder', '${escAttr(k.id)}')" class="w-full flex items-center justify-between px-3 py-2 text-[12.5px] font-semibold rounded-xl transition ${activeCat ? 'bg-blue-50 text-blue-700 border border-blue-200 font-bold' : 'text-slate-600 hover:bg-slate-100'}">
+            <span class="flex items-center gap-2 min-w-0"><i data-lucide="${escAttr(k.ikon || 'folder')}" class="w-3.5 h-3.5 shrink-0"></i><span class="truncate">${escHtml(k.nama)}</span></span>
+            <span class="text-[11px] font-bold ${activeCat ? 'text-blue-700' : 'text-slate-400'}">${cnt}</span>
+          </button>`;
+        }).join('')}
+      </nav>
+      ${canEditArsip() ? `<button onclick="openArsipKategoriModal()" class="w-full mt-4 py-2.5 px-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition"><i data-lucide="folder-plus" class="w-4 h-4"></i> + Tambah Menu Arsip</button>` : ''}
+      ` : `
       <nav class="space-y-1">
         ${menus.map(m => `
           <button onclick="switchTab('${m.id}')" class="w-full flex items-center justify-between px-3 py-2.5 text-[13px] font-semibold text-slate-600 hover:bg-slate-100 rounded-2xl transition ${state.tab === m.id ? 'nav-active' : ''}">
             <span class="flex items-center gap-2.5 min-w-0"><i data-lucide="${m.icon}" class="w-4 h-4 shrink-0"></i><span class="truncate">${m.label}</span></span>
             ${m.badge > 0 ? `<span class="px-2 py-0.5 text-[10px] rounded-full bg-[#FBA96C] text-slate-900 font-extrabold shrink-0">${m.badge}</span>` : ''}
           </button>`).join('')}
-      </nav>
+      </nav>`}
     </div>
 
     <div class="space-y-2.5 pt-4 border-t border-slate-100 mt-4">
@@ -1029,7 +1107,7 @@
   </main>
 
   <nav class="lg:hidden fixed bottom-3 left-3 right-3 glass-panel rounded-2xl px-2 py-2 shadow-lg flex justify-between items-center gap-1 overflow-x-auto z-50">
-    ${menus.map(m => `<button onclick="switchTab('${m.id}')" class="flex flex-col items-center gap-1 px-2.5 py-1.5 rounded-xl text-[10px] font-bold shrink-0 transition ${state.tab === m.id ? 'bg-[#1E6F73] text-white' : 'text-slate-600'}"><i data-lucide="${m.icon}" class="w-4 h-4"></i><span>${m.short}</span></button>`).join('')}
+    ${mobileMenus.map(m => `<button onclick="${m.fn}" class="flex flex-col items-center gap-1 px-2.5 py-1.5 rounded-xl text-[10px] font-bold shrink-0 transition ${(state.tab === m.id || (m.id === 'arsip_dash' && state.tab === 'arsip' && state.arsipSubTab === 'dashboard') || (m.id === 'arsip_verif' && state.tab === 'arsip' && state.arsipSubTab === 'verifikasi')) ? 'bg-[#1E6F73] text-white' : 'text-slate-600'}"><i data-lucide="${m.icon}" class="w-4 h-4"></i><span>${m.short}</span></button>`).join('')}
     <button onclick="logout()" class="flex flex-col items-center gap-1 px-2.5 py-1.5 rounded-xl text-[10px] font-bold text-rose-600 shrink-0"><i data-lucide="log-out" class="w-4 h-4"></i><span>Keluar</span></button>
   </nav>
   <div id="modal-slot"></div>`;
@@ -1049,6 +1127,7 @@
         case 'wisuda': return renderMenuWisuda();
         case 'ijazah': return renderPengambilanIjazah();
         case 'gaji': return renderMenuGaji();
+        case 'arsip': return renderMenuArsip();
         case 'verifikasi': return renderAdminVerifikasi();
         case 'kwitansi': return renderAdminKwitansi();
         case 'laporan': return renderAdminLaporan();
@@ -1920,6 +1999,7 @@
         { val: 'admin_wisuda', title: 'Admin Validasi Wisuda', desc: 'Input, edit, verifikasi & bayar Uang Wisuda' },
         { val: 'admin_ijazah', title: 'Admin Pengambilan Ijazah', desc: 'Kelola alumni, verifikasi & pembayaran Ijazah' },
         { val: 'admin_gaji', title: 'Admin Penggajian & THR', desc: 'Kelola master gaji struktural, THR Muslim/Nasrani, cetak slip PDF & Excel' },
+        { val: 'admin_arsip', title: 'Admin Arsip Digital', desc: 'Unggah link dokumen Google Drive, kelola kategori & verifikasi arsip' },
         { val: 'viewer', title: 'Pengawas / Auditor (Hanya Lihat)', desc: 'Read-only (hanya melihat & menyortir data, tanpa edit/cetak/ekspor)' },
         { val: 'mahakuasa', title: 'Super Admin (Admin Pusat)', desc: 'Otoritas penuh seluruh modul, role & password' }
       ];
@@ -2440,6 +2520,156 @@
   ${subTab === 'master' ? masterTabHtml : (subTab === 'ttd' ? ttdTabHtml : rekapTabHtml)}`;
     }
 
+    // --- K. ARSIP DIGITAL ---
+    function getFilteredArsipDokumen(overrideSub = null) {
+      const sub = overrideSub || state.arsipSubTab || 'dashboard';
+      const q = (state.filter.arsipQ || '').toLowerCase();
+      const th = String(state.filter.arsipTahun || '');
+      const st = state.filter.arsipStatus || '';
+      const katId = state.arsipKategoriId || '';
+      return (state.arsipDokumen || []).filter(d => {
+        if (sub === 'verifikasi' && !st && d.status_verifikasi !== 'menunggu') return false;
+        if (sub === 'folder' && katId && d.kategori_id !== katId) return false;
+        if (st && d.status_verifikasi !== st) return false;
+        if (th && String(d.tahun || '') !== th) return false;
+        if (q && !(d.judul || '').toLowerCase().includes(q) && !(d.nomor_surat || '').toLowerCase().includes(q) && !(d.pengunggah || '').toLowerCase().includes(q) && !(d.nidn || '').toLowerCase().includes(q)) return false;
+        return true;
+      }).sort((a, b) => String(b.created_at || b.tanggal_surat || '').localeCompare(String(a.created_at || a.tanggal_surat || '')));
+    }
+
+    function renderMenuArsip() {
+      const canEdit = canEditArsip();
+      const sub = state.arsipSubTab || 'dashboard';
+      const cats = (state.arsipKategori || []).filter(k => k.aktif !== false).sort((a, b) => Number(a.urutan || 0) - Number(b.urutan || 0));
+      const catMap = Object.fromEntries(cats.map(c => [c.id, c]));
+      const allDocs = state.arsipDokumen || [];
+      const tahunFilter = String(state.filter.arsipTahun || '');
+      const scopedByYear = tahunFilter ? allDocs.filter(d => String(d.tahun || '') === tahunFilter) : allDocs;
+      const totalDocs = scopedByYear.length;
+      const verifDocs = scopedByYear.filter(d => d.status_verifikasi === 'terverifikasi').length;
+      const pendDocs = scopedByYear.filter(d => d.status_verifikasi === 'menunggu').length;
+      const tolDocs = scopedByYear.filter(d => d.status_verifikasi === 'ditolak').length;
+      const pctVerif = totalDocs ? Math.round((verifDocs / totalDocs) * 100) : 0;
+      const tahunOpts = [...new Set(allDocs.map(d => String(d.tahun || '')).filter(Boolean))].sort((a, b) => b.localeCompare(a));
+
+      const setupAlert = (!IS_PREVIEW && state._arsipSetupMissing) ? `
+  <div class="mb-5 p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-xs flex items-start gap-3">
+    <i data-lucide="database" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+    <div><b>Tabel Arsip Digital belum dibuat di Supabase.</b> Jalankan file <code>sikeu-arsip-setup.sql</code> di Supabase SQL Editor lalu refresh halaman ini.</div>
+  </div>` : '';
+
+      const activeCat = sub === 'folder' && state.arsipKategoriId ? catMap[state.arsipKategoriId] : null;
+      const docsList = getFilteredArsipDokumen(sub);
+      const pg = paginateRows(docsList, 'arsip');
+
+      const docRowsHtml = pg.rows.length ? pg.rows.map((d, idx) => {
+        const cat = catMap[d.kategori_id];
+        const stBadge = d.status_verifikasi === 'terverifikasi'
+          ? '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">Terverifikasi Sah</span>'
+          : (d.status_verifikasi === 'ditolak'
+            ? '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">Perlu Revisi</span>'
+            : '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">Menunggu Verifikasi</span>');
+        return `<tr class="hover:bg-slate-50/70">
+          <td class="p-3 font-mono text-slate-400">${(pg.page - 1) * (pg.size || pg.total) + idx + 1}</td>
+          <td class="p-3"><div class="font-bold text-slate-800">${escHtml(d.judul)}</div><div class="text-[11px] text-slate-500 font-mono">${escHtml(d.nomor_surat || '-')}${d.keterangan ? ` • <span class="font-sans">${escHtml(d.keterangan)}</span>` : ''}</div>${d.catatan_verif ? `<div class="text-[10.5px] text-rose-600 font-semibold mt-0.5">Catatan: ${escHtml(d.catatan_verif)}</div>` : ''}</td>
+          <td class="p-3 whitespace-nowrap"><span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-[11px] font-bold">${escHtml(cat?.nama || 'Lainnya')}</span></td>
+          <td class="p-3 whitespace-nowrap text-slate-600"><div>${escHtml(d.tanggal_surat || '-')}</div><div class="text-[10.5px] text-slate-400 font-bold">Tahun ${escHtml(d.tahun || '-')}</div></td>
+          <td class="p-3 text-slate-600 text-[11.5px]">${escHtml(d.pengunggah || '-')}</td>
+          <td class="p-3 whitespace-nowrap">${stBadge}</td>
+          <td class="p-3 text-right whitespace-nowrap space-x-1">
+            <button onclick="previewArsipDokumen('${d.id}')" class="px-2.5 py-1.5 rounded-lg bg-blue-600 text-white text-[11px] font-bold inline-flex items-center gap-1"><i data-lucide="eye" class="w-3 h-3"></i> Preview</button>
+            <a href="${escAttr(d.file_url || '#')}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold inline-flex items-center gap-1"><i data-lucide="external-link" class="w-3 h-3"></i> Drive</a>
+            ${canEdit && d.status_verifikasi !== 'terverifikasi' ? `<button onclick="verifikasiArsipDokumen('${d.id}','terverifikasi')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">Sah</button>` : ''}
+            ${canEdit && d.status_verifikasi === 'menunggu' ? `<button onclick="verifikasiArsipDokumen('${d.id}','ditolak')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-600 text-[11px] font-bold">Revisi</button>` : ''}
+            ${canEdit ? `<button onclick="openArsipDokumenModal('${d.id}')" class="px-2 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold">Edit</button><button onclick="hapusArsipDokumen('${d.id}')" class="px-2 py-1.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-600 text-[11px] font-bold">Hapus</button>` : ''}
+          </td>
+        </tr>`;
+      }).join('') : `<tr><td colspan="7" class="p-10 text-center text-slate-400">Belum ada dokumen arsip pada filter ini.</td></tr>`;
+
+      const dashboardBodyHtml = `
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+    <div class="bento-outer"><div class="text-xs font-bold text-slate-500 mb-1">Total Arsip</div><div class="bento-inner flex items-center justify-between"><div><div class="text-2xl font-extrabold text-slate-800">${totalDocs}</div><div class="text-[11px] font-semibold text-blue-600">${cats.length} Kategori Menu</div></div><div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center"><i data-lucide="files" class="w-5 h-5"></i></div></div></div>
+    <div class="bento-outer"><div class="text-xs font-bold text-slate-500 mb-1">Terverifikasi</div><div class="bento-inner flex items-center justify-between"><div><div class="text-2xl font-extrabold text-emerald-700">${verifDocs}</div><div class="text-[11px] font-semibold text-emerald-600">${pctVerif}% dari total arsip</div></div><div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="check-circle-2" class="w-5 h-5"></i></div></div></div>
+    <div class="bento-outer"><div class="text-xs font-bold text-slate-500 mb-1">Menunggu Verifikasi</div><div class="bento-inner flex items-center justify-between"><div><div class="text-2xl font-extrabold text-amber-600">${pendDocs}</div><div class="text-[11px] font-semibold text-amber-700">Antrean Admin Arsip</div></div><div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center"><i data-lucide="clock" class="w-5 h-5"></i></div></div></div>
+    <div class="bento-outer"><div class="text-xs font-bold text-slate-500 mb-1">Perlu Revisi / Ditolak</div><div class="bento-inner flex items-center justify-between"><div><div class="text-2xl font-extrabold text-rose-600">${tolDocs}</div><div class="text-[11px] font-semibold text-rose-600">Butuh perbaikan link/data</div></div><div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center"><i data-lucide="alert-circle" class="w-5 h-5"></i></div></div></div>
+  </div>
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5">
+    <div class="lg:col-span-8 bento-outer">
+      <div class="flex items-center justify-between mb-3">
+        <div><h2 class="text-sm font-extrabold text-slate-800">Distribusi Arsip per Kategori Menu</h2><p class="text-[11px] text-slate-400">Klik kategori untuk membuka folder &amp; preview arsip terkait</p></div>
+        <span class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-[11px] font-bold">${cats.length} Menu</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        ${cats.map(k => {
+          const cnt = scopedByYear.filter(d => d.kategori_id === k.id).length;
+          const pct = totalDocs ? Math.round((cnt / totalDocs) * 100) : 0;
+          return `<button onclick="openArsipView('folder','${escAttr(k.id)}')" class="text-left p-3 rounded-2xl bg-white border border-slate-200/80 hover:border-blue-300 hover:shadow-sm transition">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="flex items-center gap-2 font-bold text-xs text-slate-800 truncate"><span class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0"><i data-lucide="${escAttr(k.ikon || 'folder')}" class="w-3.5 h-3.5"></i></span><span class="truncate">${escHtml(k.nama)}</span></span>
+              <span class="text-xs font-extrabold text-slate-700 shrink-0">${cnt} <span class="text-[10px] font-normal text-slate-400">file</span></span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-blue-600 rounded-full" style="width:${pct}%"></div></div>
+          </button>`;
+        }).join('')}
+      </div>
+    </div>
+    <div class="lg:col-span-4 bento-outer flex flex-col justify-between">
+      <div>
+        <h2 class="text-sm font-extrabold text-slate-800 mb-0.5">Status Verifikasi Arsip</h2>
+        <p class="text-[11px] text-slate-400 mb-4">Proporsi kelengkapan validasi dokumen</p>
+        <div class="space-y-2.5 text-xs">
+          <div class="flex items-center justify-between p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200"><span class="flex items-center gap-2 font-bold text-emerald-900"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Terverifikasi Sah</span><span class="font-extrabold text-emerald-700">${verifDocs}</span></div>
+          <div onclick="openArsipView('verifikasi')" class="flex items-center justify-between p-3 rounded-2xl bg-amber-50/70 border border-amber-200 cursor-pointer hover:brightness-95"><span class="flex items-center gap-2 font-bold text-amber-900"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>Menunggu Verifikasi</span><span class="font-extrabold text-amber-700">${pendDocs}</span></div>
+          <div class="flex items-center justify-between p-3 rounded-2xl bg-rose-50/70 border border-rose-200"><span class="flex items-center gap-2 font-bold text-rose-900"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>Perlu Revisi / Ditolak</span><span class="font-extrabold text-rose-700">${tolDocs}</span></div>
+        </div>
+      </div>
+      <button onclick="openArsipView('folder','')" class="w-full mt-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Lihat Semua Dokumen (${totalDocs})</button>
+    </div>
+  </div>`;
+
+      const tableHeaderTitle = sub === 'verifikasi' ? 'Antrean Verifikasi Dokumen Arsip' : (activeCat ? `Folder Kategori: ${activeCat.nama}` : 'Daftar Dokumen Arsip Digital');
+
+      return `
+  <div class="rounded-3xl p-5 sm:p-6 mb-5 text-white bg-gradient-to-r from-blue-700 via-indigo-700 to-[#1E6F73] shadow-md">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div>
+        <span class="inline-block px-3 py-0.5 rounded-full bg-white/20 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">MODUL ARSIP DIGITAL • GOOGLE DRIVE LINK</span>
+        <h1 class="text-2xl font-extrabold tracking-tight">Arsip Digital ${escHtml(instSingkatan())}</h1>
+        <p class="text-xs text-white/85 mt-0.5">Repositori SK, Surat Tugas, SOP, Berita Acara, Daftar Hadir, Pedoman, Surat Masuk/Keluar &amp; SPJ/LPJ.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <select onchange="state.filter.arsipTahun=this.value; state.page.arsip=1; render()" class="px-3 py-2 rounded-xl bg-white/15 border border-white/25 text-white text-xs font-bold">
+          <option value="" class="text-slate-800" ${tahunFilter === '' ? 'selected' : ''}>Semua Tahun</option>
+          ${tahunOpts.map(y => `<option value="${escAttr(y)}" class="text-slate-800" ${tahunFilter === y ? 'selected' : ''}>Tahun ${escHtml(y)}</option>`).join('')}
+        </select>
+        ${canEdit ? `<button onclick="openArsipKategoriModal()" class="px-3.5 py-2 rounded-xl bg-white/15 border border-white/30 text-white text-xs font-bold hover:bg-white/25 inline-flex items-center gap-1.5"><i data-lucide="folder-plus" class="w-4 h-4"></i> Menu Baru</button><button onclick="openArsipDokumenModal()" class="px-4 py-2 rounded-xl bg-[#C4E833] text-slate-900 text-xs font-extrabold hover:brightness-95 inline-flex items-center gap-1.5 shadow-sm"><i data-lucide="upload-cloud" class="w-4 h-4"></i> Unggah Dokumen</button>` : ''}
+      </div>
+    </div>
+  </div>
+  ${setupAlert}
+  ${!canEdit ? readOnlyBanner('Arsip Digital') : ''}
+  ${sub === 'dashboard' ? dashboardBodyHtml : ''}
+  <div class="bento-outer">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="font-extrabold text-sm text-slate-800 mr-2">${escHtml(tableHeaderTitle)}</span>
+        ${activeCat && canEdit ? `<button onclick="openArsipKategoriModal('${activeCat.id}')" class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold">Edit Kategori</button><button onclick="hapusArsipKategori('${activeCat.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-rose-600 text-[11px] font-bold">Hapus Kategori</button>` : ''}
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <input id="search-arsip" type="text" value="${escAttr(state.filter.arsipQ)}" oninput="state.filter.arsipQ=this.value; state.page.arsip=1; render()" placeholder="Cari dokumen, nomor surat..." class="w-full sm:w-56 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs" />
+        ${sub !== 'verifikasi' ? `<select onchange="state.filter.arsipStatus=this.value; state.page.arsip=1; render()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold"><option value="" ${state.filter.arsipStatus === '' ? 'selected' : ''}>Semua Status</option><option value="terverifikasi" ${state.filter.arsipStatus === 'terverifikasi' ? 'selected' : ''}>Terverifikasi Sah</option><option value="menunggu" ${state.filter.arsipStatus === 'menunggu' ? 'selected' : ''}>Menunggu Verifikasi</option><option value="ditolak" ${state.filter.arsipStatus === 'ditolak' ? 'selected' : ''}>Perlu Revisi</option></select>` : ''}
+      </div>
+    </div>
+    <div class="bento-inner overflow-x-auto p-0">
+      <table class="w-full text-left text-xs tbl-data">
+        <thead class="bg-slate-50 text-slate-500 border-b border-slate-200"><tr><th class="p-3 w-10">No</th><th class="p-3 min-w-[220px]">Judul &amp; Nomor Surat</th><th class="p-3">Kategori</th><th class="p-3">Tanggal &amp; Tahun</th><th class="p-3">Pengunggah</th><th class="p-3">Status</th><th class="p-3 text-right">Aksi</th></tr></thead>
+        <tbody class="divide-y divide-slate-100">${docRowsHtml}</tbody>
+      </table>
+    </div>
+    ${renderPaginationBar(pg, 'arsip')}
+  </div>`;
+    }
+
     // --- K. PORTAL MAHASISWA ---
     function renderMhsDashboard() {
       const myTags = state.tagihan.filter(x => x.mahasiswa_id === state.user.id);
@@ -2592,8 +2822,108 @@
       if (t === 'roles' && !canManageRoles()) return showToast('Akses ditolak: Khusus Super Admin.', 'error');
       if (t === 'gaji' && !canViewGaji()) return showToast('Akses ditolak: Khusus Admin Penggajian, Super Admin, atau Auditor.', 'error');
       state.tab = t; state.filter.jenis = '';
+      if (t !== 'arsip') state.sidebarMode = 'utama';
       state.selected.master = []; state.selected.verifikasi = []; state.selected.kwitansi = []; state.selected.laporan = []; state.selected.ijazah = []; state.selected.gaji = [];
       render();
+    };
+    window.switchSidebarMode = mode => {
+      state.sidebarMode = mode === 'arsip' ? 'arsip' : 'utama';
+      if (state.sidebarMode === 'arsip') { state.tab = 'arsip'; if (!state.arsipSubTab) state.arsipSubTab = 'dashboard'; }
+      else if (state.tab === 'arsip') state.tab = 'dashboard';
+      render();
+    };
+    window.openArsipView = (sub = 'dashboard', katId = '') => {
+      state.sidebarMode = 'arsip'; state.tab = 'arsip'; state.arsipSubTab = sub;
+      if (sub === 'folder') state.arsipKategoriId = katId;
+      state.page.arsip = 1; render();
+    };
+    function toDrivePreviewUrl(url) {
+      const s = String(url || '').trim();
+      const m1 = s.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (m1) return `https://drive.google.com/file/d/${m1[1]}/preview`;
+      const m2 = s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (m2 && s.includes('drive.google.com')) return `https://drive.google.com/file/d/${m2[1]}/preview`;
+      return s;
+    }
+    window.previewArsipDokumen = id => {
+      const d = (state.arsipDokumen || []).find(x => x.id === id);
+      if (!d) return;
+      const pUrl = toDrivePreviewUrl(d.file_url);
+      $('modal-slot').innerHTML = `<div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-5"><div class="bg-white rounded-3xl max-w-4xl w-full h-[88vh] flex flex-col shadow-2xl overflow-hidden"><div class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-slate-200 shrink-0"><div class="min-w-0"><h3 class="font-extrabold text-sm text-slate-800 truncate">${escHtml(d.judul)}</h3><div class="text-[11px] text-slate-500 font-mono truncate">${escHtml(d.nomor_surat || '-')} • Tahun ${escHtml(d.tahun || '-')}</div></div><div class="flex items-center gap-2 shrink-0"><a href="${escAttr(d.file_url || '#')}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> Buka Google Drive</a><button onclick="closeModal()" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Tutup</button></div></div><div class="flex-1 bg-slate-100 p-2"><iframe src="${escAttr(pUrl)}" class="w-full h-full rounded-2xl bg-white border border-slate-200" allow="autoplay"></iframe></div></div></div>`;
+      lucide.createIcons();
+    };
+    window.openArsipKategoriModal = (editId = '') => {
+      if (!canEditArsip()) return showToast('Akses ditolak.', 'error');
+      const k = editId ? (state.arsipKategori || []).find(x => x.id === editId) : null;
+      const ikonOpts = [['folder', 'Folder'], ['file-badge', 'SK / Sertifikat'], ['file-check-2', 'Surat Tugas'], ['list-checks', 'SOP'], ['file-text', 'Berita Acara'], ['clipboard-list', 'Daftar Hadir'], ['book-open', 'Pedoman'], ['inbox', 'Surat Masuk'], ['send', 'Surat Keluar'], ['receipt', 'SPJ / LPJ']];
+      $('modal-slot').innerHTML = `<div class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"><form onsubmit="submitArsipKategori(event,'${editId}')" class="bg-white rounded-3xl max-w-md w-full p-6 space-y-3 shadow-2xl text-xs"><h3 class="text-base font-extrabold text-slate-800">${k ? 'Edit Kategori Arsip' : 'Tambah Menu / Kategori Arsip'}</h3><div><label class="block font-bold mb-1">Nama Kategori *</label><input id="ak-nama" required value="${escAttr(k?.nama || '')}" placeholder="Contoh: Kontrak Kerja / MoU" class="w-full p-2.5 rounded-xl border border-slate-200 font-bold"/></div><div class="grid grid-cols-2 gap-2.5"><div><label class="block font-bold mb-1">Ikon</label><select id="ak-ikon" class="w-full p-2.5 rounded-xl border border-slate-200">${ikonOpts.map(([v, l]) => `<option value="${v}" ${(k?.ikon || 'folder') === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div><div><label class="block font-bold mb-1">Urutan</label><input id="ak-urutan" type="number" min="1" value="${Number(k?.urutan || ((state.arsipKategori || []).length + 1))}" class="w-full p-2.5 rounded-xl border border-slate-200 font-bold"/></div></div><div class="flex justify-end gap-2 pt-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 font-bold">Batal</button><button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold">Simpan</button></div></form></div>`;
+    };
+    window.submitArsipKategori = async (e, editId = '') => {
+      e.preventDefault();
+      if (!canEditArsip()) return;
+      const payload = { nama: $('ak-nama').value.trim(), ikon: $('ak-ikon').value, urutan: Number($('ak-urutan').value || 1), aktif: true };
+      if (!IS_PREVIEW && sb) {
+        if (editId) await sbExec(sb.from('arsip_kategori').update(payload).eq('id', editId));
+        else await sbExec(sb.from('arsip_kategori').insert(payload));
+        await syncSupabase();
+      } else {
+        if (editId) Object.assign(state.arsipKategori.find(x => x.id === editId) || {}, payload);
+        else state.arsipKategori.push({ id: 'ak_' + Date.now(), ...payload });
+      }
+      closeModal(); showToast('Kategori arsip disimpan.'); render();
+    };
+    window.hapusArsipKategori = async id => {
+      if (!canEditArsip() || !confirm('Hapus kategori arsip ini?')) return;
+      if (!IS_PREVIEW && sb) { await sbExec(sb.from('arsip_kategori').delete().eq('id', id)); await syncSupabase(); }
+      else state.arsipKategori = state.arsipKategori.filter(x => x.id !== id);
+      if (state.arsipKategoriId === id) { state.arsipKategoriId = ''; state.arsipSubTab = 'dashboard'; }
+      showToast('Kategori arsip dihapus.'); render();
+    };
+    window.openArsipDokumenModal = (editId = '') => {
+      if (!canEditArsip()) return showToast('Akses ditolak.', 'error');
+      const d = editId ? (state.arsipDokumen || []).find(x => x.id === editId) : null;
+      const cats = (state.arsipKategori || []).filter(k => k.aktif !== false).sort((a, b) => Number(a.urutan || 0) - Number(b.urutan || 0));
+      const defCat = d?.kategori_id || state.arsipKategoriId || cats[0]?.id || '';
+      const defTgl = d?.tanggal_surat || new Date().toISOString().slice(0, 10);
+      $('modal-slot').innerHTML = `<div class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"><form onsubmit="submitArsipDokumen(event,'${editId}')" class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-3 shadow-2xl text-xs"><h3 class="text-base font-extrabold text-slate-800">${d ? 'Edit Dokumen Arsip' : 'Unggah Link Dokumen Arsip'}</h3><div><label class="block font-bold mb-1">Kategori Arsip *</label><select id="ad-kat" required class="w-full p-2.5 rounded-xl border border-slate-200 font-bold text-blue-700">${cats.map(c => `<option value="${escAttr(c.id)}" ${defCat === c.id ? 'selected' : ''}>${escHtml(c.nama)}</option>`).join('')}</select></div><div><label class="block font-bold mb-1">Judul Dokumen *</label><input id="ad-judul" required value="${escAttr(d?.judul || '')}" placeholder="Contoh: SK Panitia Wisuda 2026" class="w-full p-2.5 rounded-xl border border-slate-200 font-bold"/></div><div class="grid grid-cols-3 gap-2.5"><div class="col-span-2"><label class="block font-bold mb-1">Nomor Surat / Dokumen</label><input id="ad-nomor" value="${escAttr(d?.nomor_surat || '')}" placeholder="012/USWIM/SK/2026" class="w-full p-2.5 rounded-xl border border-slate-200 font-mono"/></div><div><label class="block font-bold mb-1">Tahun *</label><input id="ad-tahun" type="number" required value="${Number(d?.tahun || new Date().getFullYear())}" class="w-full p-2.5 rounded-xl border border-slate-200 font-bold"/></div></div><div class="grid grid-cols-2 gap-2.5"><div><label class="block font-bold mb-1">Tanggal Surat</label><input id="ad-tgl" type="date" value="${escAttr(defTgl)}" class="w-full p-2.5 rounded-xl border border-slate-200"/></div><div><label class="block font-bold mb-1">Nama Pengunggah / Lembaga</label><input id="ad-pengunggah" value="${escAttr(d?.pengunggah || state.user?.nama || '')}" class="w-full p-2.5 rounded-xl border border-slate-200"/></div></div><div><label class="block font-bold mb-1">Link Google Drive Dokumen *</label><input id="ad-url" type="url" required value="${escAttr(d?.file_url || '')}" placeholder="https://drive.google.com/file/d/.../view" class="w-full p-2.5 rounded-xl border border-slate-200 font-mono text-blue-700"/></div><div><label class="block font-bold mb-1">Keterangan</label><input id="ad-ket" value="${escAttr(d?.keterangan || '')}" placeholder="Catatan singkat (opsional)" class="w-full p-2.5 rounded-xl border border-slate-200"/></div><div class="flex justify-end gap-2 pt-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 font-bold">Batal</button><button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold">Simpan Arsip</button></div></form></div>`;
+    };
+    window.submitArsipDokumen = async (e, editId = '') => {
+      e.preventDefault();
+      if (!canEditArsip()) return;
+      const payload = {
+        kategori_id: $('ad-kat').value,
+        judul: $('ad-judul').value.trim(),
+        nomor_surat: $('ad-nomor').value.trim(),
+        tahun: Number($('ad-tahun').value || new Date().getFullYear()),
+        tanggal_surat: $('ad-tgl').value || null,
+        pengunggah: $('ad-pengunggah').value.trim(),
+        file_url: $('ad-url').value.trim(),
+        keterangan: $('ad-ket').value.trim(),
+        updated_at: new Date().toISOString()
+      };
+      if (!IS_PREVIEW && sb) {
+        if (editId) await sbExec(sb.from('arsip_dokumen').update(payload).eq('id', editId));
+        else await sbExec(sb.from('arsip_dokumen').insert({ ...payload, status_verifikasi: 'menunggu', created_by: state.user?.email || '' }));
+        await syncSupabase();
+      } else {
+        if (editId) Object.assign(state.arsipDokumen.find(x => x.id === editId) || {}, payload);
+        else state.arsipDokumen.unshift({ id: 'ad_' + Date.now(), status_verifikasi: 'menunggu', catatan_verif: '', created_at: new Date().toISOString(), ...payload });
+      }
+      closeModal(); showToast('Dokumen arsip disimpan.'); render();
+    };
+    window.verifikasiArsipDokumen = async (id, status) => {
+      if (!canEditArsip()) return showToast('Akses ditolak.', 'error');
+      const catatan = status === 'ditolak' ? (prompt('Alasan perlu revisi (opsional):') || '') : '';
+      const upd = { status_verifikasi: status, catatan_verif: catatan, diverifikasi_oleh: state.user?.email || '', updated_at: new Date().toISOString() };
+      if (!IS_PREVIEW && sb) { await sbExec(sb.from('arsip_dokumen').update(upd).eq('id', id)); await syncSupabase(); }
+      else Object.assign(state.arsipDokumen.find(x => x.id === id) || {}, upd);
+      showToast(status === 'terverifikasi' ? 'Dokumen diverifikasi sah.' : 'Dokumen ditandai perlu revisi.'); render();
+    };
+    window.hapusArsipDokumen = async id => {
+      if (!canEditArsip() || !confirm('Hapus dokumen arsip ini?')) return;
+      if (!IS_PREVIEW && sb) { await sbExec(sb.from('arsip_dokumen').delete().eq('id', id)); await syncSupabase(); }
+      else state.arsipDokumen = state.arsipDokumen.filter(x => x.id !== id);
+      showToast('Dokumen arsip dihapus.'); render();
     };
     window.openActivityDetail = (targetTab, jenisFilter = '') => {
       if (targetTab === 'roles' && !canManageRoles()) return showToast('Akses ditolak.', 'error');
@@ -4948,7 +5278,7 @@
       $('app-root').innerHTML = state.role ? renderShell() : renderLogin();
       lucide.createIcons();
       if (state.role === 'admin' && state.tab === 'dashboard') initCharts();
-      if (activeId && $(activeId) && ['search-master', 'search-ijazah', 'search-kwitansi', 'search-role', 'search-role-mhs', 'search-gaji-rekap', 'search-gaji-master'].includes(activeId)) {
+      if (activeId && $(activeId) && ['search-master', 'search-ijazah', 'search-kwitansi', 'search-role', 'search-role-mhs', 'search-gaji-rekap', 'search-gaji-master', 'search-arsip'].includes(activeId)) {
         const el = $(activeId); el.focus();
         if (typeof selStart === 'number') el.setSelectionRange(selStart, selStart);
       }
