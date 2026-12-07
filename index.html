@@ -369,8 +369,8 @@
     const isMahakuasa = () => state.role === 'admin' && getMyRoles().includes('mahakuasa');
     const canManageRoles = () => isMahakuasa();
     const canManageSettings = () => isMahakuasa();
-    const canViewGaji = () => state.role === 'admin' && (isMahakuasa() || getMyRoles().includes('admin_gaji') || getMyRoles().includes('viewer'));
-    const canEditGaji = () => state.role === 'admin' && (isMahakuasa() || getMyRoles().includes('admin_gaji'));
+    const canViewGaji = () => state.role === 'admin' && (isMahakuasa() || getMyRoles().includes('admin_gaji'));
+    const canEditGaji = () => canViewGaji();
     const canViewArsip = () => state.role === 'admin';
     const canEditArsip = () => state.role === 'admin' && (isMahakuasa() || getMyRoles().includes('admin_arsip'));
 
