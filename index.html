@@ -2214,8 +2214,7 @@
       const thrVal = Math.max(0, Math.round(Number(pegawai.thr_default || 0)));
       if (meta.isThrOnly) {
         if (pegawai.is_bpjs_baris) return false;
-        const okAgama = (meta.muslim && agm === 'Muslim') || (meta.nasrani && agm === 'Nasrani');
-        return okAgama && thrVal > 0;
+        return (meta.muslim && agm === 'Muslim') || (meta.nasrani && agm === 'Nasrani');
       }
       if (pegawai.terima_gaji_bulanan !== false || pegawai.is_bpjs_baris) return true;
       const thrMuslim = Boolean(periode?.thr_muslim_aktif || meta.muslim);
@@ -4203,13 +4202,18 @@
       });
       obj.penerimaan_netto = calcGajiBreakdown(obj, false).netto;
       try {
+        const cur = editId ? state.gajiRincian.find(x => x.id === editId) : null;
         if (!IS_PREVIEW && sb) {
           await sbExec(editId ? sb.from('gaji_rincian').update(obj).eq('id', editId) : sb.from('gaji_rincian').insert(obj));
+          if (cur?.pegawai_id) {
+            await sbExec(sb.from('pegawai_gaji_master').update({ agama: obj.agama, updated_at: obj.updated_at }).eq('id', cur.pegawai_id));
+          }
           await syncSupabase();
         } else {
-          if (editId) {
-            const cur = state.gajiRincian.find(x => x.id === editId);
-            if (cur) Object.assign(cur, obj);
+          if (cur) {
+            Object.assign(cur, obj);
+            const mPeg = cur.pegawai_id ? state.pegawaiGaji.find(p => p.id === cur.pegawai_id) : null;
+            if (mPeg) mPeg.agama = obj.agama;
           } else {
             state.gajiRincian.push({ id: 'gr' + Date.now(), ...obj });
           }
@@ -4469,29 +4473,17 @@
           });
         });
 
+        const masterKeys = new Set(parsedMaster.rows.map(r => normPegawaiName(r.nama)));
         const mergeThrRows = (list, agamaName) => {
           list.forEach(r => {
             const key = normPegawaiName(r.nama);
+            if (masterKeys.size > 0 && !masterKeys.has(key)) return;
             const prev = masterMap.get(key);
             const thrNom = Math.max(Number(r.thr || 0), calcGajiBreakdown(r, false).netto);
             if (prev) {
               prev.agama = agamaName;
               prev.thr_default = thrNom;
               if (!prev.jabatan && r.jabatan) prev.jabatan = r.jabatan;
-            } else {
-              masterMap.set(key, {
-                urutan: masterMap.size + 1,
-                nama: r.nama,
-                jabatan: r.jabatan || '',
-                nidn: r.nidn || '',
-                agama: agamaName,
-                is_bpjs_baris: false,
-                terima_gaji_bulanan: false,
-                gaji_pokok: 0, tunjangan_jabatan: 0, tunjangan_papua: 0, kelebihan_mengajar: 0, restitusi_pengobatan: 0, pph: 0,
-                thr_default: thrNom,
-                angsuran_pinjaman: 0, insentive: 0, transportasi: 0, potongan_pensiun: 0, potongan_kesehatan: 0, retur_beasiswa: 0,
-                aktif: true
-              });
             }
           });
         };
@@ -4591,20 +4583,23 @@
           const bNm = GAJI_BULAN_FULL[my.bulan - 1];
           lastPerId = await createImportedPeriode(`GAJI STRUKTURAL ${bNm.toUpperCase()} ${my.tahun}`, my.bulan, my.tahun, 'reguler', `${bNm} ${my.tahun}`, parsedMaster.ttdLabel || `${instKota() || 'Nabire'}, 01 ${bNm} ${my.tahun}`, parsedMaster.rows, false);
         }
-        if (parsedMuslim.rows.length) {
+        const filterToMaster = list => masterKeys.size > 0 ? list.filter(r => masterKeys.has(normPegawaiName(r.nama))) : list;
+        const muslimInMaster = filterToMaster(parsedMuslim.rows);
+        const nasraniInMaster = filterToMaster(parsedNasrani.rows);
+        if (muslimInMaster.length) {
           const my = detectMonthYear(parsedMuslim.metaTitle, 3, 2026);
           const bNm = GAJI_BULAN_FULL[my.bulan - 1];
-          await createImportedPeriode(`THR IDUL FITRI ${bNm.toUpperCase()} ${my.tahun}`, my.bulan, my.tahun, 'thr_muslim', `21 ${bNm} ${my.tahun}`, parsedMuslim.ttdLabel || `${instKota() || 'Nabire'}, 17 ${bNm} ${my.tahun}`, parsedMuslim.rows, true);
+          await createImportedPeriode(`THR IDUL FITRI ${bNm.toUpperCase()} ${my.tahun}`, my.bulan, my.tahun, 'thr_muslim', `21 ${bNm} ${my.tahun}`, parsedMuslim.ttdLabel || `${instKota() || 'Nabire'}, 17 ${bNm} ${my.tahun}`, muslimInMaster, true);
         }
-        if (parsedNasrani.rows.length) {
+        if (nasraniInMaster.length) {
           const my = detectMonthYear(parsedNasrani.metaTitle, 12, 2025);
           const bNm = GAJI_BULAN_FULL[my.bulan - 1];
-          await createImportedPeriode(`THR NATAL ${bNm.toUpperCase()} ${my.tahun}`, my.bulan, my.tahun, 'thr_nasrani', `25 ${bNm} ${my.tahun}`, parsedNasrani.ttdLabel || `${instKota() || 'Nabire'}, 25 ${bNm} ${my.tahun}`, parsedNasrani.rows, true);
+          await createImportedPeriode(`THR NATAL ${bNm.toUpperCase()} ${my.tahun}`, my.bulan, my.tahun, 'thr_nasrani', `25 ${bNm} ${my.tahun}`, parsedNasrani.ttdLabel || `${instKota() || 'Nabire'}, 25 ${bNm} ${my.tahun}`, nasraniInMaster, true);
         }
 
         if (!IS_PREVIEW && sb) await syncSupabase();
         if (lastPerId) state.gajiPeriodeId = lastPerId;
-        showToast(`Import selesai! ${allMasterClean.length} pegawai master, ${parsedMuslim.rows.length} THR Muslim, ${parsedNasrani.rows.length} THR Nasrani dimuat.`);
+        showToast(`Import selesai! ${allMasterClean.length} pegawai master, ${muslimInMaster.length} THR Muslim, ${nasraniInMaster.length} THR Nasrani dimuat.`);
         render();
       } catch (err) {
         console.error(err);
