@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SIKEU USWIM - Sistem Informasi Keuangan Kampus</title>
   <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E6F73'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23C4E833' font-family='sans-serif' font-weight='800' font-size='26'%3EUS%3C/text%3E%3C/svg%3E" />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -16,14 +16,14 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
   <style>
     * {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     }
 
     #app-root {
       position: fixed;
       inset: 0;
       z-index: 999999;
-      background: #F8FAFC;
+      background: #F4F5F7;
       overflow: hidden;
       display: flex;
       text-align: left;
@@ -32,16 +32,18 @@
     }
 
     .bento-outer {
-      background: #F4F6F9;
-      border-radius: 24px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
       padding: 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
     }
 
     .bento-inner {
-      background: #FFFFFF;
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, .03);
+      background: transparent;
+      border-radius: 8px;
+      padding: 0;
+      box-shadow: none;
     }
 
     .glass-panel {
@@ -52,9 +54,9 @@
     }
 
     .nav-active {
-      background: #1E6F73 !important;
+      background: #0F5C61 !important;
       color: #FFFFFF !important;
-      border-radius: 16px;
+      border-radius: 10px;
     }
 
     .tbl-data th {
@@ -133,7 +135,7 @@
     // ==========================================
     // KONFIGURASI DEPLOYMENT & SUPABASE
     // ==========================================
-    const IS_PREVIEW = false; // Production mode (terhubung penuh ke Supabase)
+    const IS_PREVIEW = false; // Set true jika ingin mode preview lokal tanpa Supabase
     const SUPABASE_URL = "https://jgkupweoqkbwgfgwbwzb.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_zw0F0MEVswxd4w6nT_KBIw_q9nl7u8U";
 
@@ -224,8 +226,8 @@
       dashScope: 'all',
       dashYear: '',
       loginTab: 'mahasiswa',
-      filter: { jenis: '', fakultas: '', jurusan: '', status: '', masterStatus: '', masterProdi: '', q: '', ijazahQ: '', ijazahJurusan: '', kwitansiQ: '', roleQ: '', roleMhsQ: '', gajiQ: '', gajiAgama: '', gajiJabatan: '', gajiMasterQ: '', gajiMasterAgama: '', gajiMasterJabatan: '', arsipQ: '', arsipTahun: '', arsipStatus: '' },
-      sort: { master: 'nama_asc', ijazah: 'nama_asc', verifikasi: 'nama_asc', kwitansi: 'nama_asc', laporan: 'nama_asc' },
+      filter: { jenis: '', fakultas: '', jurusan: '', status: '', masterStatus: '', masterProdi: '', q: '', ijazahQ: '', ijazahJurusan: '', kwitansiQ: '', roleQ: '', roleMhsQ: '', gajiQ: '', gajiAgama: '', gajiJabatan: '', gajiNominal: '', gajiMasterQ: '', gajiMasterAgama: '', gajiMasterJabatan: '', arsipQ: '', arsipTahun: '', arsipStatus: '' },
+      sort: { master: 'nama_asc', ijazah: 'nama_asc', verifikasi: 'nama_asc', kwitansi: 'nama_asc', laporan: 'nama_asc', gajiRekap: 'urutan_asc' },
       page: { master: 1, ijazah: 1, kwitansi: 1, laporan: 1, roleMhs: 1, gajiRekap: 1, gajiMaster: 1, arsip: 1 },
       pageSize: { master: 25, ijazah: 25, kwitansi: 25, laporan: 25, roleMhs: 25, gajiRekap: 25, gajiMaster: 25, arsip: 25 },
       selected: { master: [], ijazah: [], verifikasi: [], kwitansi: [], laporan: [], gaji: [] },
@@ -969,7 +971,7 @@
           <button onclick="quickLogin('admin_gaji')" class="py-2 px-3 rounded-xl bg-violet-600 text-white text-xs font-semibold">Admin Gaji &amp; THR</button>
           <button onclick="quickLogin('admin_arsip')" class="py-2 px-3 rounded-xl bg-sky-600 text-white text-xs font-semibold">Admin Arsip Digital</button>
           <button onclick="quickLogin('daniel@kampus.ac.id')" class="py-2 px-3 rounded-xl bg-amber-600 text-white text-xs font-semibold">Multi-Role (Daniel)</button>
-          <button onclick="quickLogin('mahasiswa')" class="col-span-2 py-2 px-3 rounded-xl bg-[#C4E833] text-slate-900 text-xs font-bold">Demo Mahasiswa</button>
+          <button onclick="quickLogin('mahasiswa')" class="col-span-2 py-2 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">Demo Mahasiswa</button>
         </div>
       </div>` : ''}
       <div class="mt-5 pt-3 border-t border-slate-100 text-center text-[10px] text-slate-400">${escHtml(instFooter())}</div>
@@ -1016,7 +1018,10 @@
         { id: 'arsip_verif', label: 'Verifikasi', short: 'Verif', icon: 'check-circle-2', badge: arsipPend, fn: `openArsipView('verifikasi')` },
         { id: 'arsip_all', label: 'Semua File', short: 'Folder', icon: 'folder-open', badge: 0, fn: `openArsipView('folder','')` },
         { id: 'back_utama', label: 'Menu Utama', short: 'Utama', icon: 'arrow-left-right', badge: 0, fn: `switchSidebarMode('utama')` }
-      ] : menus.map(m => ({ ...m, fn: `switchTab('${m.id}')` }));
+      ] : [
+        ...menus.map(m => ({ ...m, fn: `switchTab('${m.id}')` })),
+        ...(state.role === 'admin' ? [{ id: 'to_arsip', label: 'Arsip Digital', short: 'Arsip', icon: 'folder-archive', badge: arsipPend, fn: `switchSidebarMode('arsip')` }] : [])
+      ];
       const profileName = displayAdminNama(state.user?.nama || (state.role === 'admin' ? 'Admin' : 'Mahasiswa'));
       const profileRoleText = state.role === 'admin' ? roleLabel(getMyRoles()) : ('NIM: ' + (state.user?.nim || '-'));
       const profileSubText = state.role === 'admin' ? (state.user?.email || '') : (state.user?.jurusan || '');
@@ -1048,7 +1053,7 @@
         </button>
         <button onclick="openArsipView('verifikasi')" class="w-full flex items-center justify-between px-3 py-2.5 text-[13px] font-semibold rounded-2xl transition ${state.tab === 'arsip' && state.arsipSubTab === 'verifikasi' ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'}">
           <span class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i><span>Antrean Verifikasi</span></span>
-          ${arsipPend > 0 ? `<span class="px-2 py-0.5 text-[10px] rounded-full bg-[#FBA96C] text-slate-900 font-extrabold">${arsipPend}</span>` : ''}
+          ${arsipPend > 0 ? `<span class="px-2 py-0.5 text-[10px] rounded-full bg-amber-100 text-amber-800 font-extrabold">${arsipPend}</span>` : ''}
         </button>
       </nav>
       <div class="flex items-center justify-between px-3 mt-5 mb-2">
@@ -1071,7 +1076,7 @@
         ${menus.map(m => `
           <button onclick="switchTab('${m.id}')" class="w-full flex items-center justify-between px-3 py-2.5 text-[13px] font-semibold text-slate-600 hover:bg-slate-100 rounded-2xl transition ${state.tab === m.id ? 'nav-active' : ''}">
             <span class="flex items-center gap-2.5 min-w-0"><i data-lucide="${m.icon}" class="w-4 h-4 shrink-0"></i><span class="truncate">${m.label}</span></span>
-            ${m.badge > 0 ? `<span class="px-2 py-0.5 text-[10px] rounded-full bg-[#FBA96C] text-slate-900 font-extrabold shrink-0">${m.badge}</span>` : ''}
+            ${m.badge > 0 ? `<span class="px-2 py-0.5 text-[10px] rounded-full bg-amber-100 text-amber-800 font-extrabold shrink-0">${m.badge}</span>` : ''}
           </button>`).join('')}
       </nav>`}
     </div>
@@ -1407,10 +1412,10 @@
       const scope = state.dashScope;
       const yr = state.dashYear || '';
       const themes = {
-        all: { banner: 'from-[#1E6F73] via-[#1B8488] to-[#36B5B0]', kpiBg: 'bg-gradient-to-br from-[#F4F6F9] to-cyan-50/70', badge: 'Semua Layanan Keuangan', sub: `Monitoring gabungan Uang Pembangunan, Uang Wisuda & Administrasi Ijazah • ${instSingkatan()}` },
-        pembangunan: { banner: 'from-[#1E6F73] via-[#268B78] to-[#7FB82D]', kpiBg: 'bg-gradient-to-br from-[#F4F6F9] to-lime-50/80', badge: 'Dashboard Uang Pembangunan', sub: 'Fokus monitoring penerimaan, piutang & verifikasi Uang Pembangunan' },
-        wisuda: { banner: 'from-[#3730A3] via-[#4F46E5] to-[#06B6D4]', kpiBg: 'bg-gradient-to-br from-[#F4F6F9] to-indigo-50/80', badge: 'Dashboard Uang Wisuda', sub: 'Fokus monitoring calon wisudawan, pelunasan & kwitansi Uang Wisuda' },
-        ijazah: { banner: 'from-[#B45309] via-[#D97706] to-[#F59E0B]', kpiBg: 'bg-gradient-to-br from-[#F4F6F9] to-amber-50/80', badge: 'Dashboard Pengambilan Ijazah', sub: 'Fokus pendataan alumni pengambil ijazah & uang administrasi' }
+        all: { banner: 'bg-[#0F4C52]', kpiBg: '', badge: 'Semua Layanan Keuangan', sub: `Monitoring gabungan Uang Pembangunan, Uang Wisuda & Administrasi Ijazah • ${instSingkatan()}` },
+        pembangunan: { banner: 'bg-[#134E4A]', kpiBg: '', badge: 'Dashboard Uang Pembangunan', sub: 'Fokus monitoring penerimaan, piutang & verifikasi Uang Pembangunan' },
+        wisuda: { banner: 'bg-[#1E3A5F]', kpiBg: '', badge: 'Dashboard Uang Wisuda', sub: 'Fokus monitoring calon wisudawan, pelunasan & kwitansi Uang Wisuda' },
+        ijazah: { banner: 'bg-[#78350F]', kpiBg: '', badge: 'Dashboard Pengambilan Ijazah', sub: 'Fokus pendataan alumni pengambil ijazah & uang administrasi' }
       };
       const th = themes[scope] || themes.all;
 
@@ -1469,9 +1474,9 @@
         <div class="text-sm font-bold text-slate-800">Komposisi Jurusan (${scope === 'all' ? 'Semua Kategori' : jenisLabel(scope)})</div>
         <span class="text-[11px] font-semibold text-slate-500">${jurusanGroups.length} Prodi</span>
       </div>
-      <div class="bento-inner h-72 flex items-center gap-3">
-        <div class="w-[44%] sm:w-[46%] h-full relative shrink-0"><canvas id="chart-jurusan"></canvas></div>
-        <div id="chart-jurusan-legend" class="flex-1 min-w-0 h-full overflow-y-auto pr-1 space-y-1.5 text-[11px]"></div>
+      <div class="bento-inner h-[360px] flex flex-col gap-3">
+        <div class="h-40 w-full relative shrink-0"><canvas id="chart-jurusan"></canvas></div>
+        <div id="chart-jurusan-legend" class="flex-1 min-h-0 overflow-y-auto pr-1 space-y-1 text-[11px]"></div>
       </div>
     </div>
     <div class="lg:col-span-7 bento-outer ${th.kpiBg}">${jurusanTableCard}</div>
@@ -1479,7 +1484,7 @@
   <div class="bento-outer ${th.kpiBg} mb-6">${jurusanTableCard}</div>`;
 
       return `
-  <div class="rounded-3xl p-5 sm:p-6 mb-5 text-white bg-gradient-to-r ${th.banner} shadow-md">
+  <div class="rounded-xl p-5 sm:p-6 mb-5 text-white ${th.banner} shadow-sm">
     <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-1.5">
@@ -1501,23 +1506,23 @@
           <option value="" class="text-slate-800" ${yr === '' ? 'selected' : ''}>Semua Periode</option>
           ${years.map(y => `<option value="${escAttr(y)}" class="text-slate-800" ${yr === y ? 'selected' : ''}>Tahun ${escHtml(y)}</option>`).join('')}
         </select>
-        ${canQuickInput ? `<div class="hidden sm:block h-7 w-px bg-white/25 mx-0.5"></div><button onclick="${quickInputIsIjazah ? 'openIjazahModal()' : `openInputModal('${defaultInputJenis}')`}" class="px-4 py-2 rounded-xl bg-[#C4E833] text-slate-900 text-xs font-extrabold hover:brightness-95 flex items-center gap-1.5 shadow-sm"><i data-lucide="plus" class="w-4 h-4"></i> ${quickInputIsIjazah ? 'Input Ijazah' : 'Input Tagihan'}</button>` : ''}
+        ${canQuickInput ? `<div class="hidden sm:block h-7 w-px bg-white/25 mx-0.5"></div><button onclick="${quickInputIsIjazah ? 'openIjazahModal()' : `openInputModal('${defaultInputJenis}')`}" class="px-4 py-2 rounded-xl bg-white text-[#0F4C52] text-xs font-bold hover:bg-slate-50 flex items-center gap-1.5 shadow-sm"><i data-lucide="plus" class="w-4 h-4"></i> ${quickInputIsIjazah ? 'Input Ijazah' : 'Input Tagihan'}</button>` : ''}
       </div>
     </div>
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
-    <button onclick="state.dashScope='pembangunan';render()" class="text-left rounded-2xl p-4 bg-gradient-to-br from-teal-50 via-white to-lime-100/70 border ${scope === 'pembangunan' ? 'border-[#1E6F73] ring-2 ring-[#1E6F73]/25' : 'border-teal-200/70'} hover:-translate-y-0.5 transition">
+    <button onclick="state.dashScope='pembangunan';render()" class="text-left rounded-xl p-4 bg-white border border-slate-200 hover:border-slate-300 shadow-sm ${scope === 'pembangunan' ? 'border-[#1E6F73] ring-2 ring-[#1E6F73]/25' : 'border-teal-200/70'} hover:-translate-y-0.5 transition">
       <div class="flex items-center justify-between mb-1"><span class="text-xs font-extrabold uppercase text-[#1E6F73]">Uang Pembangunan ${!canEditJenis('pembangunan') ? '🔒' : ''}</span><i data-lucide="building-2" class="w-4 h-4 text-[#1E6F73]"></i></div>
       <div class="text-lg font-extrabold text-slate-800">${rp(masukPemb)}</div>
       <div class="text-xs text-slate-500 mt-1.5 leading-relaxed">${pembTags.length.toLocaleString('id-ID')} tagihan aktif terdaftar</div>
     </button>
-    <button onclick="state.dashScope='wisuda';render()" class="text-left rounded-2xl p-4 bg-gradient-to-br from-indigo-50 via-white to-cyan-100/70 border ${scope === 'wisuda' ? 'border-indigo-600 ring-2 ring-indigo-500/25' : 'border-indigo-200/70'} hover:-translate-y-0.5 transition">
+    <button onclick="state.dashScope='wisuda';render()" class="text-left rounded-xl p-4 bg-white border border-slate-200 hover:border-slate-300 shadow-sm ${scope === 'wisuda' ? 'border-indigo-600 ring-2 ring-indigo-500/25' : 'border-indigo-200/70'} hover:-translate-y-0.5 transition">
       <div class="flex items-center justify-between mb-1"><span class="text-xs font-extrabold uppercase text-indigo-700">Uang Wisuda ${!canEditJenis('wisuda') ? '🔒' : ''}</span><i data-lucide="graduation-cap" class="w-4 h-4 text-indigo-600"></i></div>
       <div class="text-lg font-extrabold text-slate-800">${rp(masukWsd)}</div>
       <div class="text-xs text-slate-500 mt-1.5 leading-relaxed">${wsdTags.length.toLocaleString('id-ID')} peserta wisuda aktif</div>
     </button>
-    <button onclick="state.dashScope='ijazah';render()" class="text-left rounded-2xl p-4 bg-gradient-to-br from-amber-50 via-white to-orange-100/70 border ${scope === 'ijazah' ? 'border-amber-600 ring-2 ring-amber-500/25' : 'border-amber-200/70'} hover:-translate-y-0.5 transition">
+    <button onclick="state.dashScope='ijazah';render()" class="text-left rounded-xl p-4 bg-white border border-slate-200 hover:border-slate-300 shadow-sm ${scope === 'ijazah' ? 'border-amber-600 ring-2 ring-amber-500/25' : 'border-amber-200/70'} hover:-translate-y-0.5 transition">
       <div class="flex items-center justify-between mb-1"><span class="text-xs font-extrabold uppercase text-amber-700">Pengambilan Ijazah ${!canEditJenis('ijazah') ? '🔒' : ''}</span><i data-lucide="award" class="w-4 h-4 text-amber-600"></i></div>
       <div class="text-lg font-extrabold text-slate-800">${rp(masukIjazah)}</div>
       <div class="text-xs text-slate-500 mt-1.5 leading-relaxed">${lunasIjazahCnt.toLocaleString('id-ID')} lunas ambil ijazah • ${activeIjazah.length.toLocaleString('id-ID')} terdata</div>
@@ -1533,9 +1538,9 @@
             <div class="text-lg font-extrabold text-slate-800">${rp(totalMasuk)}</div>
             <div class="text-xs text-emerald-600 font-semibold mt-1.5 leading-snug text-left">${persen}% dari target <span class="whitespace-nowrap font-bold">${rp(totalTagihan)}</span></div>
           </div>
-          <div class="w-12 h-12 rounded-2xl bg-[#C4E833] flex items-center justify-center text-slate-800 shrink-0"><i data-lucide="banknote" class="w-5 h-5"></i></div>
+          <div class="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200/70 flex items-center justify-center text-emerald-700 shrink-0"><i data-lucide="banknote" class="w-5 h-5"></i></div>
         </div>
-        <div class="w-full h-2.5 bg-slate-100 rounded-full mt-3 overflow-hidden"><div class="h-full bg-[#C4E833] rounded-full transition-all" style="width:${Math.min(persen, 100)}%"></div></div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full mt-3 overflow-hidden"><div class="h-full bg-[#0F5C61] rounded-full transition-all" style="width:${Math.min(persen, 100)}%"></div></div>
       </div>
     </div>
 
@@ -1547,7 +1552,7 @@
           <div class="text-xs text-blue-600 font-semibold mt-1.5 leading-snug text-left">${scope === 'ijazah' ? `Lunas dari ${activeIjazah.length.toLocaleString('id-ID')} alumni terdata` : `${belumLunasCnt.toLocaleString('id-ID')} ${scope === 'all' ? 'tagihan & ijazah' : 'tagihan'} belum lunas`}</div>
           ${scope === 'ijazah' ? `<div class="text-xs text-orange-600 font-semibold mt-1 leading-snug text-left">Sisa piutang: <span class="whitespace-nowrap font-bold">${rp(totalPiutang)}</span> <span class="whitespace-nowrap">(${belumLunasCnt.toLocaleString('id-ID')} belum lunas)</span></div>` : ''}
         </div>
-        <div class="w-12 h-12 rounded-2xl bg-[#6EE7E7] flex items-center justify-center text-slate-800 shrink-0"><i data-lucide="${scope === 'ijazah' ? 'award' : 'clock'}" class="w-5 h-5"></i></div>
+        <div class="w-11 h-11 rounded-xl bg-sky-50 border border-sky-200/70 flex items-center justify-center text-sky-700 shrink-0"><i data-lucide="${scope === 'ijazah' ? 'award' : 'clock'}" class="w-5 h-5"></i></div>
       </div>
     </div>
 
@@ -1558,7 +1563,7 @@
           <div class="text-2xl font-extrabold ${isCleanQueue ? 'text-emerald-700' : 'text-slate-800'}">${antrean.toLocaleString('id-ID')}</div>
           <div class="text-xs ${isCleanQueue ? 'text-emerald-600' : 'text-orange-600'} font-semibold mt-1 leading-relaxed">${isCleanQueue ? 'Semua terverifikasi' : 'Menunggu validasi admin'}</div>
         </div>
-        <button onclick="switchTab('verifikasi')" title="Buka Menu Verifikasi" class="w-12 h-12 rounded-2xl ${isCleanQueue ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200' : 'bg-[#FBA96C] text-slate-900 hover:brightness-95'} flex items-center justify-center shrink-0 transition"><i data-lucide="${isCleanQueue ? 'check-circle-2' : 'shield-alert'}" class="w-5 h-5"></i></button>
+        <button onclick="switchTab('verifikasi')" title="Buka Menu Verifikasi" class="w-12 h-12 rounded-2xl ${isCleanQueue ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200' : 'bg-amber-100 text-amber-800 hover:brightness-95'} flex items-center justify-center shrink-0 transition"><i data-lucide="${isCleanQueue ? 'check-circle-2' : 'shield-alert'}" class="w-5 h-5"></i></button>
       </div>
     </div>
 
@@ -1677,14 +1682,14 @@
       return `
   <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
     <div><h1 class="text-2xl font-extrabold text-slate-800">${jenis === 'wisuda' ? 'Master & Tagihan Uang Wisuda' : 'Master & Tagihan Uang Pembangunan'}</h1><p class="text-xs text-slate-500">Input manual, batch Excel anti-dobel, filter, dan aksi massal</p></div>
-    ${canEdit ? `<div class="flex flex-wrap gap-2"><button onclick="downloadTemplateExcel('${jenis}')" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 flex items-center gap-1.5"><i data-lucide="file-down" class="w-4 h-4"></i> Template Excel</button><label class="px-3.5 py-2 rounded-xl bg-[#C4E833] text-slate-900 text-xs font-bold cursor-pointer flex items-center gap-1.5"><i data-lucide="upload" class="w-4 h-4"></i> Import Excel<input type="file" accept=".xlsx,.xls,.csv" onchange="handleExcelImport(event, '${jenis}')" class="hidden" /></label><button onclick="openInputModal('${jenis}')" class="px-3.5 py-2 rounded-xl bg-[#1E6F73] text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="user-plus" class="w-4 h-4"></i> Input Manual</button></div>` : `<span class="px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-600 inline-flex items-center gap-1.5 self-start"><i data-lucide="eye" class="w-4 h-4"></i> Mode Hanya Lihat</span>`}
+    ${canEdit ? `<div class="flex flex-wrap gap-2"><button onclick="downloadTemplateExcel('${jenis}')" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 flex items-center gap-1.5"><i data-lucide="file-down" class="w-4 h-4"></i> Template Excel</button><label class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer flex items-center gap-1.5"><i data-lucide="upload" class="w-4 h-4"></i> Import Excel<input type="file" accept=".xlsx,.xls,.csv" onchange="handleExcelImport(event, '${jenis}')" class="hidden" /></label><button onclick="openInputModal('${jenis}')" class="px-3.5 py-2 rounded-xl bg-[#1E6F73] text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="user-plus" class="w-4 h-4"></i> Input Manual</button></div>` : `<span class="px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-600 inline-flex items-center gap-1.5 self-start"><i data-lucide="eye" class="w-4 h-4"></i> Mode Hanya Lihat</span>`}
   </div>
   ${!canEdit ? readOnlyBanner(jenisLabel(jenis)) : ''}
   ${canEdit && sel.length ? `<div class="mb-4 px-4 py-3 rounded-2xl bg-[#1E6F73] text-white flex flex-wrap items-center justify-between gap-3 shadow-md text-xs"><span class="font-bold"><b>${sel.length}</b> dipilih untuk aksi massal</span><div class="flex flex-wrap gap-2"><button onclick="openBulkEditTagihanModal('master')" class="px-3 py-1.5 rounded-xl bg-white text-slate-800 font-bold">Edit Massal</button><button onclick="openBulkDeleteTagihanModal('master')" class="px-3 py-1.5 rounded-xl bg-rose-500 text-white font-bold">Batalkan / Hapus</button><button onclick="clearRowSelection('master')" class="px-3 py-1.5 rounded-xl bg-white/15 text-white">Batal Pilih</button></div></div>` : ''}
   <div class="bento-outer">
     <div class="mb-3 flex flex-col lg:flex-row gap-2.5 justify-between">
       <div class="flex flex-wrap gap-2">
-        <input id="search-master" type="text" value="${escAttr(state.filter.q)}" oninput="state.filter.q=this.value; render()" placeholder="Cari NIM, Nama, atau Kode..." class="w-full sm:w-56 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs" />
+        <input id="search-master" type="text" value="${escAttr(state.filter.q)}" oninput="state.filter.q=this.value; debounceRender()" placeholder="Cari NIM, Nama, atau Kode..." class="w-full sm:w-56 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs" />
         <select onchange="state.filter.masterProdi=this.value; render()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold"><option value="">Semua Prodi</option>${prodiList.map(p => `<option value="${escAttr(p)}" ${mp === p ? 'selected' : ''}>${escUp(p)}</option>`).join('')}</select>
         <select onchange="state.filter.masterStatus=this.value; render()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold"><option value="" ${ms === '' ? 'selected' : ''}>Semua Status</option><option value="belum_lunas" ${ms === 'belum_lunas' ? 'selected' : ''}>Belum Lunas</option><option value="cicil" ${ms === 'cicil' ? 'selected' : ''}>Cicil</option><option value="lunas" ${ms === 'lunas' ? 'selected' : ''}>Lunas</option><option value="dibatalkan" ${ms === 'dibatalkan' ? 'selected' : ''}>Dibatalkan</option></select>
         ${sortSelectHtml('master', true)}
@@ -1727,7 +1732,7 @@
         { id: 'laporan', label: 'Rekap Laporan Wisuda', icon: 'file-spreadsheet' }
       ];
       let content = state.wisudaSubTab === 'verifikasi' ? renderAdminVerifikasi('wisuda', true) : (state.wisudaSubTab === 'kwitansi' ? renderAdminKwitansi('wisuda', true) : (state.wisudaSubTab === 'laporan' ? renderAdminLaporan('wisuda', true) : renderAdminMaster('wisuda')));
-      return `<div class="flex flex-wrap gap-2 mb-5 p-1.5 bg-[#F4F6F9] rounded-2xl">${tabs.map(t => `<button onclick="state.wisudaSubTab='${t.id}';state.selected.master=[];render()" class="px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition ${state.wisudaSubTab === t.id ? 'bg-[#1E6F73] text-white shadow-sm' : 'text-slate-600 hover:bg-white/70'}"><i data-lucide="${t.icon}" class="w-3.5 h-3.5"></i><span>${t.label}</span>${t.badge > 0 ? `<span class="px-1.5 py-0.5 text-[10px] rounded-full bg-[#FBA96C] text-slate-900 font-extrabold">${t.badge}</span>` : ''}</button>`).join('')}</div>${content}`;
+      return `<div class="flex flex-wrap gap-2 mb-5 p-1.5 bg-[#F4F6F9] rounded-2xl">${tabs.map(t => `<button onclick="state.wisudaSubTab='${t.id}';state.selected.master=[];render()" class="px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition ${state.wisudaSubTab === t.id ? 'bg-[#1E6F73] text-white shadow-sm' : 'text-slate-600 hover:bg-white/70'}"><i data-lucide="${t.icon}" class="w-3.5 h-3.5"></i><span>${t.label}</span>${t.badge > 0 ? `<span class="px-1.5 py-0.5 text-[10px] rounded-full bg-amber-100 text-amber-800 font-extrabold">${t.badge}</span>` : ''}</button>`).join('')}</div>${content}`;
     }
 
     // --- D. PENGAMBILAN IJAZAH ---
@@ -1755,25 +1760,25 @@
       return `
   <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
     <div><h1 class="text-2xl font-extrabold text-slate-800">Pengambilan Ijazah Mahasiswa</h1><p class="text-xs text-slate-500">Pendataan alumni, verifikasi, pembayaran cicil/lunas &amp; kwitansi pengambilan ijazah</p></div>
-    ${canEdit ? `<div class="flex flex-wrap gap-2"><button onclick="downloadTemplateIjazah()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 flex items-center gap-1.5"><i data-lucide="file-down" class="w-4 h-4"></i> Template</button><label class="px-3 py-2 rounded-xl bg-[#C4E833] text-slate-900 text-xs font-bold cursor-pointer flex items-center gap-1.5"><i data-lucide="upload" class="w-4 h-4"></i> Import Excel<input type="file" accept=".xlsx,.xls,.csv" onchange="handleImportIjazah(event)" class="hidden" /></label><button onclick="openIjazahModal()" class="px-3.5 py-2 rounded-xl bg-[#1E6F73] text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="plus" class="w-4 h-4"></i> Input Pengambil Ijazah</button></div>` : `<span class="px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-600 inline-flex items-center gap-1.5 self-start"><i data-lucide="eye" class="w-4 h-4"></i> Mode Hanya Lihat</span>`}
+    ${canEdit ? `<div class="flex flex-wrap gap-2"><button onclick="downloadTemplateIjazah()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 flex items-center gap-1.5"><i data-lucide="file-down" class="w-4 h-4"></i> Template</button><label class="px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer flex items-center gap-1.5"><i data-lucide="upload" class="w-4 h-4"></i> Import Excel<input type="file" accept=".xlsx,.xls,.csv" onchange="handleImportIjazah(event)" class="hidden" /></label><button onclick="openIjazahModal()" class="px-3.5 py-2 rounded-xl bg-[#1E6F73] text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="plus" class="w-4 h-4"></i> Input Pengambil Ijazah</button></div>` : `<span class="px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-600 inline-flex items-center gap-1.5 self-start"><i data-lucide="eye" class="w-4 h-4"></i> Mode Hanya Lihat</span>`}
   </div>
   ${!canEdit ? readOnlyBanner('Pengambilan Ijazah') : ''}
   <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
-    <div class="bento-outer bg-gradient-to-br from-[#F4F6F9] to-amber-50/70"><div class="text-xs font-bold text-slate-600 mb-1.5">Sudah Lunas (Ambil Ijazah)</div><div class="bento-inner flex items-center justify-between"><div><span class="text-xl font-extrabold text-slate-800">${lunasIjazahCnt} Orang</span><div class="text-[11px] text-slate-400 font-semibold">dari ${allActive.length} terdata</div></div><div class="w-10 h-10 rounded-xl bg-[#FBA96C] flex items-center justify-center text-slate-800"><i data-lucide="award" class="w-5 h-5"></i></div></div></div>
-    <div class="bento-outer bg-gradient-to-br from-[#F4F6F9] to-lime-50/70"><div class="text-xs font-bold text-slate-600 mb-1.5">Sudah Terbayar</div><div class="bento-inner flex items-center justify-between"><span class="text-xl font-extrabold text-[#1E6F73]">${rp(totalTerbayar)}</span><div class="w-10 h-10 rounded-xl bg-[#C4E833] flex items-center justify-center text-slate-800"><i data-lucide="wallet" class="w-5 h-5"></i></div></div></div>
-    <div class="bento-outer bg-gradient-to-br from-[#F4F6F9] to-cyan-50/70"><div class="text-xs font-bold text-slate-600 mb-1.5">Sisa Piutang Ijazah</div><div class="bento-inner flex items-center justify-between"><span class="text-xl font-extrabold text-orange-600">${rp(Math.max(0, totalTagih - totalTerbayar))}</span><div class="w-10 h-10 rounded-xl bg-[#6EE7E7] flex items-center justify-center text-slate-800"><i data-lucide="clock" class="w-5 h-5"></i></div></div></div>
+    <div class="bento-outer "><div class="text-xs font-bold text-slate-600 mb-1.5">Sudah Lunas (Ambil Ijazah)</div><div class="bento-inner flex items-center justify-between"><div><span class="text-xl font-extrabold text-slate-800">${lunasIjazahCnt} Orang</span><div class="text-[11px] text-slate-400 font-semibold">dari ${allActive.length} terdata</div></div><div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/70 flex items-center justify-center text-amber-700"><i data-lucide="award" class="w-5 h-5"></i></div></div></div>
+    <div class="bento-outer "><div class="text-xs font-bold text-slate-600 mb-1.5">Sudah Terbayar</div><div class="bento-inner flex items-center justify-between"><span class="text-xl font-extrabold text-[#1E6F73]">${rp(totalTerbayar)}</span><div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/70 flex items-center justify-center text-emerald-700"><i data-lucide="wallet" class="w-5 h-5"></i></div></div></div>
+    <div class="bento-outer "><div class="text-xs font-bold text-slate-600 mb-1.5">Sisa Piutang Ijazah</div><div class="bento-inner flex items-center justify-between"><span class="text-xl font-extrabold text-orange-600">${rp(Math.max(0, totalTagih - totalTerbayar))}</span><div class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200/70 flex items-center justify-center text-sky-700"><i data-lucide="clock" class="w-5 h-5"></i></div></div></div>
   </div>
   ${canEdit && sel.length ? `<div class="mb-4 px-4 py-3 rounded-2xl bg-[#1E6F73] text-white flex flex-wrap items-center justify-between gap-3 text-xs"><span class="font-bold"><b>${sel.length}</b> data dipilih</span><div class="flex flex-wrap gap-2"><button onclick="openBulkEditIjazahModal()" class="px-3 py-1.5 rounded-xl bg-white text-slate-800 font-bold">Edit Massal</button><button onclick="confirmBulkDeleteIjazah()" class="px-3 py-1.5 rounded-xl bg-rose-500 text-white font-bold">Hapus Terpilih</button><button onclick="clearRowSelection('ijazah')" class="px-3 py-1.5 rounded-xl bg-white/15 text-white">Batal Pilih</button></div></div>` : ''}
   <div class="bento-outer">
     <div class="mb-3 flex flex-col lg:flex-row gap-2.5 justify-between">
       <div class="flex flex-wrap gap-2">
-        <input id="search-ijazah" type="text" value="${escAttr(state.filter.ijazahQ)}" oninput="state.filter.ijazahQ=this.value; render()" placeholder="Cari Nama, NIM, atau NIK..." class="w-full sm:w-56 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs" />
+        <input id="search-ijazah" type="text" value="${escAttr(state.filter.ijazahQ)}" oninput="state.filter.ijazahQ=this.value; debounceRender()" placeholder="Cari Nama, NIM, atau NIK..." class="w-full sm:w-56 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs" />
         <select onchange="state.filter.ijazahJurusan=this.value; render()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold"><option value="">Semua Jurusan</option>${jurusanList.map(j => `<option value="${escAttr(j)}" ${jur === j ? 'selected' : ''}>${escUp(j)}</option>`).join('')}</select>
         <select onchange="state.filter.ijazahStatus=this.value; render()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold"><option value="" ${st===''?'selected':''}>Semua Status</option><option value="belum_lunas" ${st==='belum_lunas'?'selected':''}>Belum Lunas</option><option value="cicil" ${st==='cicil'?'selected':''}>Cicil</option><option value="lunas" ${st==='lunas'?'selected':''}>Lunas</option><option value="dibatalkan" ${st==='dibatalkan'?'selected':''}>Dibatalkan</option></select>
         ${sortSelectHtml('ijazah', true)}
       </div>
       ${canExportJenis('ijazah') ? `<div class="flex gap-2">
-        <button onclick="exportIjazahExcel()" class="px-3.5 py-2 rounded-xl bg-[#C4E833] text-slate-900 text-xs font-extrabold flex items-center gap-1.5"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Export Excel${sel.length ? ` (${sel.length})` : ''}</button>
+        <button onclick="exportIjazahExcel()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold flex items-center gap-1.5"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Export Excel${sel.length ? ` (${sel.length})` : ''}</button>
         <button onclick="exportIjazahPDF()" class="px-3.5 py-2 rounded-xl bg-[#1E6F73] text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="file-text" class="w-4 h-4"></i> Export PDF${sel.length ? ` (${sel.length})` : ''}</button>
       </div>` : `<span class="px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-500 inline-flex items-center gap-1.5"><i data-lucide="lock" class="w-3.5 h-3.5"></i> Hanya Lihat</span>`}
     </div>
@@ -1820,7 +1825,7 @@
 
       return `
   ${!embedded ? `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6"><div><h1 class="text-2xl font-extrabold text-slate-800">Menu Verifikasi Keuangan</h1><p class="text-xs text-slate-500">Validasi Pembangunan, Wisuda &amp; Pengambilan Ijazah (${escHtml(roleLabel(getMyRoles()))})</p></div><div class="flex flex-wrap items-center gap-2">${sortSelectHtml('verifikasi', false)}<div class="inline-flex p-1 bg-[#F4F6F9] rounded-xl border border-slate-200/70"><button onclick="state.filter.jenis='';render()" class="px-3 py-1.5 rounded-lg text-xs font-bold ${activeJenis === '' ? 'bg-[#1E6F73] text-white' : 'text-slate-600'}">Semua</button><button onclick="state.filter.jenis='pembangunan';render()" class="px-3 py-1.5 rounded-lg text-xs font-bold ${activeJenis === 'pembangunan' ? 'bg-[#1E6F73] text-white' : 'text-slate-600'}">Pembangunan</button><button onclick="state.filter.jenis='wisuda';render()" class="px-3 py-1.5 rounded-lg text-xs font-bold ${activeJenis === 'wisuda' ? 'bg-[#1E6F73] text-white' : 'text-slate-600'}">Wisuda</button><button onclick="state.filter.jenis='ijazah';render()" class="px-3 py-1.5 rounded-lg text-xs font-bold ${activeJenis === 'ijazah' ? 'bg-[#1E6F73] text-white' : 'text-slate-600'}">Ijazah</button></div></div></div>` : (!canEditJenis(activeJenis || 'pembangunan') ? readOnlyBanner('Verifikasi Uang Wisuda') : '')}
-  ${sel.length ? `<div class="mb-4 px-4 py-3 rounded-2xl bg-[#1E6F73] text-white flex flex-wrap items-center justify-between gap-3 text-xs"><span class="font-bold"><b>${sel.length}</b> antrean dipilih</span><div class="flex flex-wrap gap-2"><button onclick="execBulkApproveVerifikasi()" class="px-3 py-1.5 rounded-xl bg-[#C4E833] text-slate-900 font-extrabold">Approve Terpilih</button><button onclick="openBulkEditTagihanModal('verifikasi')" class="px-3 py-1.5 rounded-xl bg-white text-slate-800 font-bold">Edit Massal</button><button onclick="openBulkDeleteTagihanModal('verifikasi')" class="px-3 py-1.5 rounded-xl bg-rose-500 text-white font-bold">Batalkan / Hapus</button><button onclick="clearRowSelection('verifikasi')" class="px-3 py-1.5 rounded-xl bg-white/15 text-white">Batal Pilih</button></div></div>` : ''}
+  ${sel.length ? `<div class="mb-4 px-4 py-3 rounded-2xl bg-[#1E6F73] text-white flex flex-wrap items-center justify-between gap-3 text-xs"><span class="font-bold"><b>${sel.length}</b> antrean dipilih</span><div class="flex flex-wrap gap-2"><button onclick="execBulkApproveVerifikasi()" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold">Approve Terpilih</button><button onclick="openBulkEditTagihanModal('verifikasi')" class="px-3 py-1.5 rounded-xl bg-white text-slate-800 font-bold">Edit Massal</button><button onclick="openBulkDeleteTagihanModal('verifikasi')" class="px-3 py-1.5 rounded-xl bg-rose-500 text-white font-bold">Batalkan / Hapus</button><button onclick="clearRowSelection('verifikasi')" class="px-3 py-1.5 rounded-xl bg-white/15 text-white">Batal Pilih</button></div></div>` : ''}
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
     <div class="bento-outer">
       <div class="flex justify-between items-center mb-3 gap-2"><label class="text-sm font-bold text-slate-800 flex items-center gap-2 ${editableTagIds.length ? 'cursor-pointer' : ''}">${editableTagIds.length ? `<input type="checkbox" ${allChecked ? 'checked' : ''} onchange="toggleSelectAllRows('verifikasi','${idsParam}',this.checked)" class="w-4 h-4 accent-[#1E6F73]" />` : ''}<span>1. Verifikasi Master &amp; Tagihan Baru (${pendingItems.length})</span></label>${editableAllCount ? `<button onclick="approveAllTagihan('${activeJenis}')" class="px-3 py-1.5 rounded-xl bg-[#1E6F73] text-white text-xs font-bold shrink-0">Setujui Yang Berhak (${editableAllCount})</button>` : ''}</div>
@@ -1865,7 +1870,7 @@
   ${!embedded ? `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6"><div><h1 class="text-2xl font-extrabold text-slate-800">Cetak Kwitansi Resmi</h1><p class="text-xs text-slate-500">Cetak Kwitansi Tagihan (Belum Lunas) atau Bukti Bayar (Lunas)</p></div><div class="inline-flex flex-wrap p-1 bg-[#F4F6F9] rounded-xl border border-slate-200/70"><button onclick="state.filter.jenis='';render()" class="px-3 py-1.5 rounded-lg text-xs font-bold ${activeJenis === '' ? 'bg-[#1E6F73] text-white' : 'text-slate-600'}">Semua</button><button onclick="state.filter.jenis='pembangunan';render()" class="px-3 py-1.5 rounded-lg text-xs font-bold ${activeJenis === 'pembangunan' ? 'bg-[#1E6F73] text-white' : 'text-slate-600'}">Pembangunan</button><button onclick="state.filter.jenis='wisuda';render()" class="px-3 py-1.5 rounded-lg text-xs font-bold ${activeJenis === 'wisuda' ? 'bg-[#1E6F73] text-white' : 'text-slate-600'}">Wisuda</button><button onclick="state.filter.jenis='ijazah';render()" class="px-3 py-1.5 rounded-lg text-xs font-bold ${activeJenis === 'ijazah' ? 'bg-[#1E6F73] text-white' : 'text-slate-600'}">Ijazah</button></div></div>` : ''}
   ${sel.length ? `<div class="mb-4 px-4 py-3 rounded-2xl bg-[#1E6F73] text-white flex flex-wrap items-center justify-between gap-3 text-xs"><span class="font-bold"><b>${sel.length}</b> dipilih</span><div class="flex flex-wrap gap-2"><button onclick="openBulkEditTagihanModal('kwitansi')" class="px-3 py-1.5 rounded-xl bg-white text-slate-800 font-bold">Edit Massal</button><button onclick="openBulkDeleteTagihanModal('kwitansi')" class="px-3 py-1.5 rounded-xl bg-rose-500 text-white font-bold">Batalkan / Hapus</button><button onclick="clearRowSelection('kwitansi')" class="px-3 py-1.5 rounded-xl bg-white/15 text-white">Batal Pilih</button></div></div>` : ''}
   <div class="bento-outer">
-    <div class="mb-3 flex flex-wrap gap-2 justify-between items-center"><div class="flex flex-wrap gap-2"><input id="search-kwitansi" type="text" value="${escAttr(state.filter.kwitansiQ)}" oninput="state.filter.kwitansiQ=this.value; render()" placeholder="Cari NIM, Nama, atau Kode..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs" />${sortSelectHtml('kwitansi', true)}</div><span class="text-xs text-slate-500">Total: <b>${pg.total.toLocaleString('id-ID')}</b></span></div>
+    <div class="mb-3 flex flex-wrap gap-2 justify-between items-center"><div class="flex flex-wrap gap-2"><input id="search-kwitansi" type="text" value="${escAttr(state.filter.kwitansiQ)}" oninput="state.filter.kwitansiQ=this.value; debounceRender()" placeholder="Cari NIM, Nama, atau Kode..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs" />${sortSelectHtml('kwitansi', true)}</div><span class="text-xs text-slate-500">Total: <b>${pg.total.toLocaleString('id-ID')}</b></span></div>
     <div class="bento-inner overflow-x-auto p-0">
       <table class="w-full text-left text-xs tbl-data">
         <thead class="bg-slate-50 text-slate-500 border-b border-slate-200"><tr>${editableIds.length ? `<th class="px-3 py-3 w-10 text-center"><input type="checkbox" ${allChecked ? 'checked' : ''} onchange="toggleSelectAllRows('kwitansi','${idsParam}',this.checked)" class="w-4 h-4 accent-[#1E6F73]" /></th>` : ''}<th class="px-3 py-3">Kode &amp; Kategori</th><th class="px-3 py-3 min-w-[220px]">Mahasiswa</th><th class="px-3 py-3 text-right">Nominal</th><th class="px-3 py-3 text-center">Status</th><th class="px-3 py-3 text-right">Cetak Dokumen</th></tr></thead>
@@ -1909,7 +1914,7 @@
       const exportLockedHtml = `<span class="px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-500 inline-flex items-center gap-1.5"><i data-lucide="lock" class="w-3.5 h-3.5"></i> ${(!activeJenis && !isMahakuasa() && !getMyRoles().every(r => r === 'viewer')) ? 'Pilih Kategori Tupoksi untuk Ekspor' : 'Hanya Lihat (Tidak Dapat Ekspor)'}</span>`;
 
       return `
-  ${!embedded ? `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6"><div><h1 class="text-2xl font-extrabold text-slate-800">Pelaporan &amp; Rekapitulasi</h1><p class="text-xs text-slate-500">Filter, urutkan, atau centang data untuk ekspor Excel/PDF</p></div>${canExportLap ? `<div class="flex gap-2"><button onclick="exportLaporanExcel('${activeJenis}')" class="px-4 py-2.5 rounded-xl bg-[#C4E833] text-slate-900 text-xs font-extrabold flex items-center gap-1.5"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Export Excel${sel.length ? ` (${sel.length})` : ''}</button><button onclick="exportLaporanPDF('${activeJenis}')" class="px-4 py-2.5 rounded-xl bg-[#1E6F73] text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="file-text" class="w-4 h-4"></i> Export PDF${sel.length ? ` (${sel.length})` : ''}</button></div>` : exportLockedHtml}</div>` : `<div class="flex justify-end gap-2 mb-4">${canExportJenis('wisuda') ? `<button onclick="exportLaporanExcel('wisuda')" class="px-4 py-2 rounded-xl bg-[#C4E833] text-slate-900 text-xs font-extrabold flex items-center gap-1.5"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Export Excel Wisuda</button><button onclick="exportLaporanPDF('wisuda')" class="px-4 py-2 rounded-xl bg-[#1E6F73] text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="file-text" class="w-4 h-4"></i> Export PDF Wisuda</button>` : exportLockedHtml}</div>`}
+  ${!embedded ? `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6"><div><h1 class="text-2xl font-extrabold text-slate-800">Pelaporan &amp; Rekapitulasi</h1><p class="text-xs text-slate-500">Filter, urutkan, atau centang data untuk ekspor Excel/PDF</p></div>${canExportLap ? `<div class="flex gap-2"><button onclick="exportLaporanExcel('${activeJenis}')" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold flex items-center gap-1.5"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Export Excel${sel.length ? ` (${sel.length})` : ''}</button><button onclick="exportLaporanPDF('${activeJenis}')" class="px-4 py-2.5 rounded-xl bg-[#1E6F73] text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="file-text" class="w-4 h-4"></i> Export PDF${sel.length ? ` (${sel.length})` : ''}</button></div>` : exportLockedHtml}</div>` : `<div class="flex justify-end gap-2 mb-4">${canExportJenis('wisuda') ? `<button onclick="exportLaporanExcel('wisuda')" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold flex items-center gap-1.5"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Export Excel Wisuda</button><button onclick="exportLaporanPDF('wisuda')" class="px-4 py-2 rounded-xl bg-[#1E6F73] text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="file-text" class="w-4 h-4"></i> Export PDF Wisuda</button>` : exportLockedHtml}</div>`}
   ${sel.length ? `<div class="mb-4 px-4 py-3 rounded-2xl bg-[#1E6F73] text-white flex flex-wrap items-center justify-between gap-3 text-xs"><span class="font-bold"><b>${sel.length}</b> baris dipilih</span><div class="flex flex-wrap gap-2">${canBulkMutateSelected ? `<button onclick="openBulkEditTagihanModal('laporan')" class="px-3 py-1.5 rounded-xl bg-white text-slate-800 font-bold">Edit Massal</button><button onclick="openBulkDeleteTagihanModal('laporan')" class="px-3 py-1.5 rounded-xl bg-rose-500 text-white font-bold">Batalkan / Hapus</button>` : ''}<button onclick="clearRowSelection('laporan')" class="px-3 py-1.5 rounded-xl bg-white/15 text-white">Batal Pilih</button></div></div>` : ''}
   <div class="bento-outer mb-5"><div class="grid grid-cols-1 sm:grid-cols-2 ${!embedded ? 'lg:grid-cols-5' : 'lg:grid-cols-4'} gap-2.5">
     ${!embedded ? `<select onchange="state.filter.jenis=this.value; render()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-[#1E6F73]"><option value="" ${activeJenis === '' ? 'selected' : ''}>Semua Kategori</option><option value="pembangunan" ${activeJenis === 'pembangunan' ? 'selected' : ''}>Uang Pembangunan</option><option value="wisuda" ${activeJenis === 'wisuda' ? 'selected' : ''}>Uang Wisuda</option><option value="ijazah" ${activeJenis === 'ijazah' ? 'selected' : ''}>Pengambilan Ijazah</option></select>` : ''}
@@ -2052,7 +2057,7 @@
       </form>
     </div>
     <div class="lg:col-span-7 bento-outer">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3"><h2 class="text-sm font-bold text-slate-800">Daftar Akun Admin (${list.length})</h2><input id="search-role" type="text" value="${escAttr(state.filter.roleQ)}" oninput="state.filter.roleQ=this.value; render()" placeholder="Cari admin / role..." class="w-full sm:w-56 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs" /></div>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3"><h2 class="text-sm font-bold text-slate-800">Daftar Akun Admin (${list.length})</h2><input id="search-role" type="text" value="${escAttr(state.filter.roleQ)}" oninput="state.filter.roleQ=this.value; debounceRender()" placeholder="Cari admin / role..." class="w-full sm:w-56 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs" /></div>
       <div class="bento-inner space-y-3">
         ${list.length ? list.map(a => {
         const isSelf = normEmail(a.email) === myEmail;
@@ -2092,7 +2097,7 @@
         <h2 class="text-sm font-bold text-slate-800">Kontrol Password Akun Mahasiswa (${mhsPg.total.toLocaleString('id-ID')})</h2>
         <p class="text-xs text-slate-500">Khusus Super Admin: lihat kata sandi login mahasiswa atau ubah bila lupa password.</p>
       </div>
-      <input id="search-role-mhs" type="text" value="${escAttr(state.filter.roleMhsQ)}" oninput="state.filter.roleMhsQ=this.value; state.page.roleMhs=1; render()" placeholder="Cari NIM, Nama, Prodi..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs" />
+      <input id="search-role-mhs" type="text" value="${escAttr(state.filter.roleMhsQ)}" oninput="state.filter.roleMhsQ=this.value; state.page.roleMhs=1; debounceRender()" placeholder="Cari NIM, Nama, Prodi..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs" />
     </div>
     <div class="bento-inner overflow-x-auto p-0">
       <table class="w-full text-left text-xs tbl-data">
@@ -2131,7 +2136,7 @@
   </div>`;
 
       return `
-  <div class="rounded-3xl p-5 sm:p-6 mb-5 text-white bg-gradient-to-r from-slate-900 via-[#1E6F73] to-rose-700 shadow-md">
+  <div class="rounded-3xl p-5 sm:p-6 mb-5 text-white bg-[#0F4C52] shadow-sm">
     <span class="inline-block px-3 py-0.5 rounded-full bg-amber-400 text-slate-900 text-[10px] font-extrabold uppercase mb-1.5">👑 Otoritas Super Admin</span>
     <h1 class="text-2xl font-extrabold tracking-tight">Manajemen Multi-Role &amp; Kontrol Akun</h1>
     <p class="text-xs text-white/85 mt-0.5">Tetapkan lebih dari satu role untuk 1 email admin, serta lihat atau ubah password akun di bawah Super Admin.</p>
@@ -2226,10 +2231,37 @@
       const q = (state.filter.gajiQ || '').toLowerCase();
       const agm = state.filter.gajiAgama || '';
       const jab = state.filter.gajiJabatan || '';
+      const nom = state.filter.gajiNominal || '';
+      const srt = state.sort.gajiRekap || 'urutan_asc';
       return (state.gajiRincian || [])
         .filter(r => r.periode_id === periodeId)
-        .filter(r => (!agm || (r.agama || 'Nasrani') === agm) && (!jab || (r.jabatan || '').trim() === jab) && (!q || (r.nama || '').toLowerCase().includes(q) || (r.jabatan || '').toLowerCase().includes(q) || (r.nidn || '').toLowerCase().includes(q)))
-        .sort((a, b) => (Number(a.urutan || 0) - Number(b.urutan || 0)) || String(a.nama || '').localeCompare(String(b.nama || '')));
+        .filter(r => {
+          if (agm && (r.agama || 'Nasrani') !== agm) return false;
+          if (jab && (r.jabatan || '').trim() !== jab) return false;
+          if (q && !(r.nama || '').toLowerCase().includes(q) && !(r.jabatan || '').toLowerCase().includes(q) && !(r.nidn || '').toLowerCase().includes(q)) return false;
+          if (nom) {
+            const bd = calcGajiBreakdown(r, false);
+            const net = Number(r.penerimaan_netto ?? bd.netto);
+            if (nom === 'netto_10' && net < 10000000) return false;
+            if (nom === 'netto_5_10' && (net < 5000000 || net >= 10000000)) return false;
+            if (nom === 'netto_lt_5' && net >= 5000000) return false;
+            if (nom === 'ada_thr' && Number(r.thr || 0) <= 0) return false;
+            if (nom === 'ada_potongan' && bd.potongan <= 0) return false;
+            if (nom === 'bpjs' && !r.is_bpjs_baris) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => {
+          const netA = Number(a.penerimaan_netto ?? calcGajiBreakdown(a, false).netto);
+          const netB = Number(b.penerimaan_netto ?? calcGajiBreakdown(b, false).netto);
+          if (srt === 'nama_asc') return String(a.nama || '').localeCompare(String(b.nama || ''));
+          if (srt === 'nama_desc') return String(b.nama || '').localeCompare(String(a.nama || ''));
+          if (srt === 'netto_desc') return netB - netA;
+          if (srt === 'netto_asc') return netA - netB;
+          if (srt === 'pokok_desc') return Number(b.gaji_pokok || 0) - Number(a.gaji_pokok || 0);
+          if (srt === 'thr_desc') return Number(b.thr || 0) - Number(a.thr || 0);
+          return (Number(a.urutan || 0) - Number(b.urutan || 0)) || String(a.nama || '').localeCompare(String(b.nama || ''));
+        });
     }
 
     function getFilteredPegawaiGaji() {
@@ -2317,13 +2349,13 @@
         </div>
         <div class="text-[11px] text-slate-400">Komponen potongan (PPh, Angsuran, Pensiun, Dana Kesehatan, Retur Beasiswa) otomatis mengurangi Penerimaan Netto.</div>
       </div>
-      <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+      ${canEdit ? `<div class="flex flex-wrap items-center gap-1.5 shrink-0">
         <button onclick="previewSlipGajiBatch()" class="px-3 py-2 rounded-xl bg-[#1E6F73] hover:bg-teal-800 text-white font-bold inline-flex items-center gap-1.5"><i data-lucide="printer" class="w-3.5 h-3.5"></i> Cetak / Bingkai Slip ${selectedGaji.length ? `(${selectedGaji.length})` : ''}</button>
         <button onclick="exportSlipGajiPDF()" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold inline-flex items-center gap-1.5"><i data-lucide="file-text" class="w-3.5 h-3.5"></i> PDF Slip</button>
         <button onclick="exportRekapGajiPDF()" class="px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-bold inline-flex items-center gap-1.5"><i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> PDF Rekap</button>
         <button onclick="exportRekapGajiExcel()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold inline-flex items-center gap-1.5"><i data-lucide="download" class="w-3.5 h-3.5"></i> Excel Rekap</button>
-        <button onclick="exportSlipGajiExcel()" class="px-3 py-2 rounded-xl bg-[#C4E833] text-slate-900 font-extrabold inline-flex items-center gap-1.5"><i data-lucide="layers" class="w-3.5 h-3.5"></i> Excel Slip/Orang</button>
-      </div>
+        <button onclick="exportSlipGajiExcel()" class="px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold inline-flex items-center gap-1.5"><i data-lucide="layers" class="w-3.5 h-3.5"></i> Excel Slip/Orang</button>
+      </div>` : `<span class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-500">Hanya Lihat</span>`}
     </div>` : ''}
   </div>
 
@@ -2337,7 +2369,7 @@
   <div class="bento-outer">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
       <div class="flex flex-wrap items-center gap-2">
-        <input id="search-gaji-rekap" type="text" value="${escAttr(state.filter.gajiQ)}" oninput="state.filter.gajiQ=this.value; state.page.gajiRekap=1; render()" placeholder="Cari nama, jabatan, NUPTK..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs" />
+        <input id="search-gaji-rekap" type="text" value="${escAttr(state.filter.gajiQ)}" oninput="state.filter.gajiQ=this.value; state.page.gajiRekap=1; debounceRender()" placeholder="Cari nama, jabatan, NUPTK..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs" />
         <select onchange="state.filter.gajiAgama=this.value; state.page.gajiRekap=1; render()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">
           <option value="" ${state.filter.gajiAgama === '' ? 'selected' : ''}>Semua Agama</option>
           <option value="Muslim" ${state.filter.gajiAgama === 'Muslim' ? 'selected' : ''}>Muslim</option>
@@ -2347,6 +2379,24 @@
         <select onchange="state.filter.gajiJabatan=this.value; state.page.gajiRekap=1; render()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 max-w-[240px]">
           <option value="" ${state.filter.gajiJabatan === '' ? 'selected' : ''}>Semua Jabatan</option>
           ${jabatanRekapOpts.map(j => `<option value="${escAttr(j)}" ${state.filter.gajiJabatan === j ? 'selected' : ''}>${escHtml(j)}</option>`).join('')}
+        </select>
+        <select onchange="state.filter.gajiNominal=this.value; state.page.gajiRekap=1; render()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">
+          <option value="" ${state.filter.gajiNominal === '' ? 'selected' : ''}>Semua Nominal</option>
+          <option value="netto_10" ${state.filter.gajiNominal === 'netto_10' ? 'selected' : ''}>Netto ≥ Rp 10 Jt</option>
+          <option value="netto_5_10" ${state.filter.gajiNominal === 'netto_5_10' ? 'selected' : ''}>Netto Rp 5–10 Jt</option>
+          <option value="netto_lt_5" ${state.filter.gajiNominal === 'netto_lt_5' ? 'selected' : ''}>Netto &lt; Rp 5 Jt</option>
+          <option value="ada_thr" ${state.filter.gajiNominal === 'ada_thr' ? 'selected' : ''}>Ada THR (&gt; Rp 0)</option>
+          <option value="ada_potongan" ${state.filter.gajiNominal === 'ada_potongan' ? 'selected' : ''}>Ada Potongan</option>
+          <option value="bpjs" ${state.filter.gajiNominal === 'bpjs' ? 'selected' : ''}>Baris BPJS Institusi</option>
+        </select>
+        <select onchange="state.sort.gajiRekap=this.value; state.page.gajiRekap=1; render()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-[#1E6F73]">
+          <option value="urutan_asc" ${(state.sort.gajiRekap || 'urutan_asc') === 'urutan_asc' ? 'selected' : ''}>Urut: No Urut (Default)</option>
+          <option value="nama_asc" ${state.sort.gajiRekap === 'nama_asc' ? 'selected' : ''}>Urut: Nama A → Z</option>
+          <option value="nama_desc" ${state.sort.gajiRekap === 'nama_desc' ? 'selected' : ''}>Urut: Nama Z → A</option>
+          <option value="netto_desc" ${state.sort.gajiRekap === 'netto_desc' ? 'selected' : ''}>Urut: Netto Tertinggi</option>
+          <option value="netto_asc" ${state.sort.gajiRekap === 'netto_asc' ? 'selected' : ''}>Urut: Netto Terendah</option>
+          <option value="pokok_desc" ${state.sort.gajiRekap === 'pokok_desc' ? 'selected' : ''}>Urut: Gaji Pokok Tertinggi</option>
+          <option value="thr_desc" ${state.sort.gajiRekap === 'thr_desc' ? 'selected' : ''}>Urut: THR Tertinggi</option>
         </select>
         ${selectedGaji.length ? `<button onclick="clearRowSelection('gaji')" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-600">Reset Pilihan (${selectedGaji.length})</button>` : ''}
       </div>
@@ -2384,7 +2434,7 @@
               <td class="p-3 text-right num-cell ${bd.potongan > 0 ? 'text-rose-600 font-bold' : 'text-slate-400'}">${bd.potongan > 0 ? '-' + rp(bd.potongan) : rp(0)}</td>
               <td class="p-3 text-right num-cell font-extrabold text-slate-900">${rp(r.penerimaan_netto ?? bd.netto)}</td>
               <td class="p-3 text-right whitespace-nowrap space-x-1">
-                ${!r.is_bpjs_baris ? `<button onclick="previewSlipGajiBatch(['${r.id}'])" class="px-2.5 py-1.5 rounded-lg bg-[#1E6F73] text-white text-[11px] font-bold">Slip</button>` : ''}
+                ${canEdit && !r.is_bpjs_baris ? `<button onclick="previewSlipGajiBatch(['${r.id}'])" class="px-2.5 py-1.5 rounded-lg bg-[#1E6F73] text-white text-[11px] font-bold">Slip</button>` : ''}
                 ${canEdit ? `<button onclick="openGajiRincianModal('${r.id}')" class="px-2 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold">Edit</button><button onclick="hapusGajiRincian('${r.id}')" class="px-2 py-1.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-600 text-[11px] font-bold">Hapus</button>` : ''}
               </td>
             </tr>`;
@@ -2404,7 +2454,7 @@
   <div class="bento-outer">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
       <div class="flex flex-wrap items-center gap-2">
-        <input id="search-gaji-master" type="text" value="${escAttr(state.filter.gajiMasterQ)}" oninput="state.filter.gajiMasterQ=this.value; state.page.gajiMaster=1; render()" placeholder="Cari pegawai master..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs" />
+        <input id="search-gaji-master" type="text" value="${escAttr(state.filter.gajiMasterQ)}" oninput="state.filter.gajiMasterQ=this.value; state.page.gajiMaster=1; debounceRender()" placeholder="Cari pegawai master..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs" />
         <select onchange="state.filter.gajiMasterAgama=this.value; state.page.gajiMaster=1; render()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">
           <option value="" ${state.filter.gajiMasterAgama === '' ? 'selected' : ''}>Semua Agama</option>
           <option value="Muslim" ${state.filter.gajiMasterAgama === 'Muslim' ? 'selected' : ''}>Muslim</option>
@@ -2495,7 +2545,7 @@
   </div>`;
 
       return `
-  <div class="rounded-3xl p-5 sm:p-6 mb-5 text-white bg-gradient-to-r from-[#1E6F73] via-slate-800 to-violet-700 shadow-md">
+  <div class="rounded-3xl p-5 sm:p-6 mb-5 text-white bg-[#0F4C52] shadow-sm">
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <div>
         <span class="inline-block px-3 py-0.5 rounded-full bg-white/20 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">MODUL PENGGAJIAN STRUKTURAL &amp; THR</span>
@@ -2505,7 +2555,7 @@
       ${canEdit ? `
       <div class="flex flex-wrap items-center gap-2 shrink-0">
         <label class="px-3.5 py-2 rounded-xl bg-white text-slate-800 text-xs font-extrabold cursor-pointer hover:bg-slate-100 inline-flex items-center gap-1.5 shadow-sm"><i data-lucide="upload" class="w-4 h-4 text-[#1E6F73]"></i> Import Excel Master / THR<input type="file" accept=".xlsx,.xls,.csv" onchange="handleImportGajiExcel(event)" class="hidden" /></label>
-        <button onclick="openGajiPeriodeModal()" class="px-4 py-2 rounded-xl bg-[#C4E833] text-slate-900 text-xs font-extrabold hover:brightness-95 inline-flex items-center gap-1.5 shadow-sm"><i data-lucide="plus" class="w-4 h-4"></i> Periode Gaji / THR</button>
+        <button onclick="openGajiPeriodeModal()" class="px-4 py-2 rounded-xl bg-white text-[#0F4C52] text-xs font-bold hover:bg-slate-50 inline-flex items-center gap-1.5 shadow-sm"><i data-lucide="plus" class="w-4 h-4"></i> Periode Gaji / THR</button>
       </div>` : `<span class="px-3.5 py-2 rounded-xl bg-white/15 text-white text-xs font-bold">Mode Hanya Lihat</span>`}
     </div>
   </div>
@@ -2629,7 +2679,7 @@
       const tableHeaderTitle = sub === 'verifikasi' ? 'Antrean Verifikasi Dokumen Arsip' : (activeCat ? `Folder Kategori: ${activeCat.nama}` : 'Daftar Dokumen Arsip Digital');
 
       return `
-  <div class="rounded-3xl p-5 sm:p-6 mb-5 text-white bg-gradient-to-r from-blue-700 via-indigo-700 to-[#1E6F73] shadow-md">
+  <div class="rounded-3xl p-5 sm:p-6 mb-5 text-white bg-[#1E3A5F] shadow-sm">
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <div>
         <span class="inline-block px-3 py-0.5 rounded-full bg-white/20 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">MODUL ARSIP DIGITAL • GOOGLE DRIVE LINK</span>
@@ -2641,7 +2691,7 @@
           <option value="" class="text-slate-800" ${tahunFilter === '' ? 'selected' : ''}>Semua Tahun</option>
           ${tahunOpts.map(y => `<option value="${escAttr(y)}" class="text-slate-800" ${tahunFilter === y ? 'selected' : ''}>Tahun ${escHtml(y)}</option>`).join('')}
         </select>
-        ${canEdit ? `<button onclick="openArsipKategoriModal()" class="px-3.5 py-2 rounded-xl bg-white/15 border border-white/30 text-white text-xs font-bold hover:bg-white/25 inline-flex items-center gap-1.5"><i data-lucide="folder-plus" class="w-4 h-4"></i> Menu Baru</button><button onclick="openArsipDokumenModal()" class="px-4 py-2 rounded-xl bg-[#C4E833] text-slate-900 text-xs font-extrabold hover:brightness-95 inline-flex items-center gap-1.5 shadow-sm"><i data-lucide="upload-cloud" class="w-4 h-4"></i> Unggah Dokumen</button>` : ''}
+        ${canEdit ? `<button onclick="openArsipKategoriModal()" class="px-3.5 py-2 rounded-xl bg-white/15 border border-white/30 text-white text-xs font-bold hover:bg-white/25 inline-flex items-center gap-1.5"><i data-lucide="folder-plus" class="w-4 h-4"></i> Menu Baru</button><button onclick="openArsipDokumenModal()" class="px-4 py-2 rounded-xl bg-white text-[#0F4C52] text-xs font-bold hover:bg-slate-50 inline-flex items-center gap-1.5 shadow-sm"><i data-lucide="upload-cloud" class="w-4 h-4"></i> Unggah Dokumen</button>` : ''}
       </div>
     </div>
   </div>
@@ -2655,7 +2705,11 @@
         ${activeCat && canEdit ? `<button onclick="openArsipKategoriModal('${activeCat.id}')" class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold">Edit Kategori</button><button onclick="hapusArsipKategori('${activeCat.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-rose-600 text-[11px] font-bold">Hapus Kategori</button>` : ''}
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <input id="search-arsip" type="text" value="${escAttr(state.filter.arsipQ)}" oninput="state.filter.arsipQ=this.value; state.page.arsip=1; render()" placeholder="Cari dokumen, nomor surat..." class="w-full sm:w-56 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs" />
+        <select onchange="openArsipView('folder', this.value)" class="lg:hidden px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-blue-700">
+          <option value="" ${!state.arsipKategoriId ? 'selected' : ''}>Semua Kategori (${totalDocs})</option>
+          ${cats.map(c => `<option value="${escAttr(c.id)}" ${state.arsipKategoriId === c.id ? 'selected' : ''}>${escHtml(c.nama)} (${scopedByYear.filter(d => d.kategori_id === c.id).length})</option>`).join('')}
+        </select>
+        <input id="search-arsip" type="text" value="${escAttr(state.filter.arsipQ)}" oninput="state.filter.arsipQ=this.value; state.page.arsip=1; debounceRender()" placeholder="Cari dokumen, nomor surat..." class="w-full sm:w-56 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs" />
         ${sub !== 'verifikasi' ? `<select onchange="state.filter.arsipStatus=this.value; state.page.arsip=1; render()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold"><option value="" ${state.filter.arsipStatus === '' ? 'selected' : ''}>Semua Status</option><option value="terverifikasi" ${state.filter.arsipStatus === 'terverifikasi' ? 'selected' : ''}>Terverifikasi Sah</option><option value="menunggu" ${state.filter.arsipStatus === 'menunggu' ? 'selected' : ''}>Menunggu Verifikasi</option><option value="ditolak" ${state.filter.arsipStatus === 'ditolak' ? 'selected' : ''}>Perlu Revisi</option></select>` : ''}
       </div>
     </div>
@@ -2681,7 +2735,7 @@
         const sisa = Math.max(0, Number(myIjazah.nominal_administrasi || 0) - Number(myIjazah.total_terbayar || 0));
         const ijzPays = state.pembayaran.filter(p => p.ijazah_id === myIjazah.id);
         const hasWaiting = ijzPays.some(p => p.status_verifikasi === 'menunggu');
-        return `<div class="bento-outer"><div class="flex justify-between items-center mb-3"><span class="text-sm font-extrabold text-slate-800">Pengambilan Ijazah</span><span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${isLunas ? 'bg-emerald-100 text-emerald-700' : 'bg-orange-100 text-orange-700'}">${isLunas ? 'LUNAS' : 'BELUM LUNAS'}</span></div><div class="bento-inner space-y-2 text-xs"><div class="flex justify-between"><span class="text-slate-500">Kode Dokumen</span><span class="font-mono font-bold">${escHtml(myIjazah.nomor_kwitansi || 'KWT/IJZ')}</span></div><div class="flex justify-between"><span class="text-slate-500">Total Administrasi</span><span class="font-bold">${rp(myIjazah.nominal_administrasi)}</span></div><div class="flex justify-between"><span class="text-slate-500">Sudah Diverifikasi</span><span class="font-bold text-emerald-600">${rp(myIjazah.total_terbayar || 0)}</span></div><div class="flex justify-between border-t border-slate-100 pt-2"><span class="font-bold">Sisa Tagihan</span><span class="font-extrabold text-orange-600">${rp(sisa)}</span></div>${hasWaiting ? `<div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">⏳ Bukti transfer ijazah sedang menunggu verifikasi Admin.</div>` : ''}<div class="pt-2 flex flex-col sm:flex-row gap-2">${!isLunas ? `<button onclick="openUploadBuktiModal('${myIjazah.id}','ijazah')" class="flex-1 py-2.5 px-3 rounded-xl bg-[#C4E833] text-slate-900 font-extrabold inline-flex items-center justify-center gap-1.5"><i data-lucide="upload-cloud" class="w-4 h-4"></i> Upload Bukti Bayar</button>` : ''}<button onclick="previewKwitansiIjazah('${myIjazah.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-[#1E6F73] text-white font-bold inline-flex items-center justify-center gap-1.5"><i data-lucide="printer" class="w-4 h-4"></i> Cetak Kwitansi ${isLunas ? 'Lunas' : 'Tagihan'}</button></div>${ijzPays.length ? `<div class="pt-2 border-t border-slate-100 space-y-1.5"><div class="text-[11px] font-bold text-slate-500">Riwayat Setoran:</div>${ijzPays.map(p => `<div class="flex items-center justify-between text-[11px] bg-slate-50 p-2 rounded-lg"><span><b>${rp(p.nominal_bayar)}</b> (${escHtml(p.tanggal_bayar)})</span><span class="px-2 py-0.5 rounded font-bold ${p.status_verifikasi === 'terverifikasi' ? 'bg-emerald-100 text-emerald-700' : (p.status_verifikasi === 'menunggu' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-700')}">${escHtml(p.status_verifikasi.toUpperCase())}</span></div>`).join('')}</div>` : ''}</div></div>`;
+        return `<div class="bento-outer"><div class="flex justify-between items-center mb-3"><span class="text-sm font-extrabold text-slate-800">Pengambilan Ijazah</span><span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${isLunas ? 'bg-emerald-100 text-emerald-700' : 'bg-orange-100 text-orange-700'}">${isLunas ? 'LUNAS' : 'BELUM LUNAS'}</span></div><div class="bento-inner space-y-2 text-xs"><div class="flex justify-between"><span class="text-slate-500">Kode Dokumen</span><span class="font-mono font-bold">${escHtml(myIjazah.nomor_kwitansi || 'KWT/IJZ')}</span></div><div class="flex justify-between"><span class="text-slate-500">Total Administrasi</span><span class="font-bold">${rp(myIjazah.nominal_administrasi)}</span></div><div class="flex justify-between"><span class="text-slate-500">Sudah Diverifikasi</span><span class="font-bold text-emerald-600">${rp(myIjazah.total_terbayar || 0)}</span></div><div class="flex justify-between border-t border-slate-100 pt-2"><span class="font-bold">Sisa Tagihan</span><span class="font-extrabold text-orange-600">${rp(sisa)}</span></div>${hasWaiting ? `<div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">⏳ Bukti transfer ijazah sedang menunggu verifikasi Admin.</div>` : ''}<div class="pt-2 flex flex-col sm:flex-row gap-2">${!isLunas ? `<button onclick="openUploadBuktiModal('${myIjazah.id}','ijazah')" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold inline-flex items-center justify-center gap-1.5"><i data-lucide="upload-cloud" class="w-4 h-4"></i> Upload Bukti Bayar</button>` : ''}<button onclick="previewKwitansiIjazah('${myIjazah.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-[#1E6F73] text-white font-bold inline-flex items-center justify-center gap-1.5"><i data-lucide="printer" class="w-4 h-4"></i> Cetak Kwitansi ${isLunas ? 'Lunas' : 'Tagihan'}</button></div>${ijzPays.length ? `<div class="pt-2 border-t border-slate-100 space-y-1.5"><div class="text-[11px] font-bold text-slate-500">Riwayat Setoran:</div>${ijzPays.map(p => `<div class="flex items-center justify-between text-[11px] bg-slate-50 p-2 rounded-lg"><span><b>${rp(p.nominal_bayar)}</b> (${escHtml(p.tanggal_bayar)})</span><span class="px-2 py-0.5 rounded font-bold ${p.status_verifikasi === 'terverifikasi' ? 'bg-emerald-100 text-emerald-700' : (p.status_verifikasi === 'menunggu' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-700')}">${escHtml(p.status_verifikasi.toUpperCase())}</span></div>`).join('')}</div>` : ''}</div></div>`;
       })() : '';
 
       return `
@@ -2690,7 +2744,7 @@
     ${myTags.map(t => {
         const isVoid = t.status_pembayaran === 'dibatalkan', isLunas = t.status_pembayaran === 'lunas', sisa = isVoid ? 0 : Math.max(0, t.total_tagihan - t.total_terbayar);
         const tagPays = myPays.filter(p => p.tagihan_id === t.id), hasWaiting = tagPays.some(p => p.status_verifikasi === 'menunggu');
-        return `<div class="bento-outer"><div class="flex justify-between items-center mb-3"><span class="text-sm font-extrabold text-slate-800">${jenisLabel(t.jenis_tagihan || 'pembangunan')}</span><span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${isVoid ? 'bg-rose-100 text-rose-700' : (isLunas ? 'bg-emerald-100 text-emerald-700' : 'bg-orange-100 text-orange-700')}">${isVoid ? 'DIBATALKAN' : (isLunas ? 'LUNAS' : 'BELUM LUNAS')}</span></div><div class="bento-inner space-y-2 text-xs"><div class="flex justify-between"><span class="text-slate-500">Kode Tagihan</span><span class="font-mono font-bold">${escHtml(t.kode_tagihan)}</span></div><div class="flex justify-between"><span class="text-slate-500">Total Kewajiban</span><span class="font-bold">${rp(t.total_tagihan)}</span></div><div class="flex justify-between"><span class="text-slate-500">Sudah Diverifikasi</span><span class="font-bold text-emerald-600">${rp(t.total_terbayar)}</span></div><div class="flex justify-between border-t border-slate-100 pt-2"><span class="font-bold">Sisa Tagihan</span><span class="font-extrabold text-orange-600">${rp(sisa)}</span></div>${hasWaiting ? `<div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">⏳ Bukti transfer sedang menunggu verifikasi Admin.</div>` : ''}${!isVoid ? `<div class="pt-2 flex flex-col sm:flex-row gap-2">${!isLunas ? `<button onclick="openUploadBuktiModal('${t.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-[#C4E833] text-slate-900 font-extrabold inline-flex items-center justify-center gap-1.5"><i data-lucide="upload-cloud" class="w-4 h-4"></i> Upload Bukti Bayar</button>` : ''}<button onclick="previewKwitansi('${t.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-[#1E6F73] text-white font-bold inline-flex items-center justify-center gap-1.5"><i data-lucide="printer" class="w-4 h-4"></i> Cetak Kwitansi ${isLunas ? 'Lunas' : 'Tagihan'}</button></div>` : ''}${tagPays.length ? `<div class="pt-2 border-t border-slate-100 space-y-1.5"><div class="text-[11px] font-bold text-slate-500">Riwayat Setoran:</div>${tagPays.map(p => `<div class="flex items-center justify-between text-[11px] bg-slate-50 p-2 rounded-lg"><span><b>${rp(p.nominal_bayar)}</b> (${escHtml(p.tanggal_bayar)})</span><span class="px-2 py-0.5 rounded font-bold ${p.status_verifikasi === 'terverifikasi' ? 'bg-emerald-100 text-emerald-700' : (p.status_verifikasi === 'menunggu' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-700')}">${escHtml(p.status_verifikasi.toUpperCase())}</span></div>`).join('')}</div>` : ''}</div></div>`;
+        return `<div class="bento-outer"><div class="flex justify-between items-center mb-3"><span class="text-sm font-extrabold text-slate-800">${jenisLabel(t.jenis_tagihan || 'pembangunan')}</span><span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${isVoid ? 'bg-rose-100 text-rose-700' : (isLunas ? 'bg-emerald-100 text-emerald-700' : 'bg-orange-100 text-orange-700')}">${isVoid ? 'DIBATALKAN' : (isLunas ? 'LUNAS' : 'BELUM LUNAS')}</span></div><div class="bento-inner space-y-2 text-xs"><div class="flex justify-between"><span class="text-slate-500">Kode Tagihan</span><span class="font-mono font-bold">${escHtml(t.kode_tagihan)}</span></div><div class="flex justify-between"><span class="text-slate-500">Total Kewajiban</span><span class="font-bold">${rp(t.total_tagihan)}</span></div><div class="flex justify-between"><span class="text-slate-500">Sudah Diverifikasi</span><span class="font-bold text-emerald-600">${rp(t.total_terbayar)}</span></div><div class="flex justify-between border-t border-slate-100 pt-2"><span class="font-bold">Sisa Tagihan</span><span class="font-extrabold text-orange-600">${rp(sisa)}</span></div>${hasWaiting ? `<div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">⏳ Bukti transfer sedang menunggu verifikasi Admin.</div>` : ''}${!isVoid ? `<div class="pt-2 flex flex-col sm:flex-row gap-2">${!isLunas ? `<button onclick="openUploadBuktiModal('${t.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold inline-flex items-center justify-center gap-1.5"><i data-lucide="upload-cloud" class="w-4 h-4"></i> Upload Bukti Bayar</button>` : ''}<button onclick="previewKwitansi('${t.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-[#1E6F73] text-white font-bold inline-flex items-center justify-center gap-1.5"><i data-lucide="printer" class="w-4 h-4"></i> Cetak Kwitansi ${isLunas ? 'Lunas' : 'Tagihan'}</button></div>` : ''}${tagPays.length ? `<div class="pt-2 border-t border-slate-100 space-y-1.5"><div class="text-[11px] font-bold text-slate-500">Riwayat Setoran:</div>${tagPays.map(p => `<div class="flex items-center justify-between text-[11px] bg-slate-50 p-2 rounded-lg"><span><b>${rp(p.nominal_bayar)}</b> (${escHtml(p.tanggal_bayar)})</span><span class="px-2 py-0.5 rounded font-bold ${p.status_verifikasi === 'terverifikasi' ? 'bg-emerald-100 text-emerald-700' : (p.status_verifikasi === 'menunggu' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-700')}">${escHtml(p.status_verifikasi.toUpperCase())}</span></div>`).join('')}</div>` : ''}</div></div>`;
       }).join('')}
     ${ijzCard}
     ${(!myTags.length && !ijzCard) ? `<div class="bento-outer text-xs text-slate-500">Belum ada tagihan terdaftar atas NIM Anda.</div>` : ''}
@@ -4041,7 +4095,7 @@
       else if (jenis === 'gabungan_muslim') { jEl.value = `GAJI + THR MUSLIM ${bName.toUpperCase()} ${t}`; lEl.value = `${bName} ${t}`; }
       else if (jenis === 'gabungan_nasrani') { jEl.value = `GAJI + THR NASRANI ${bName.toUpperCase()} ${t}`; lEl.value = `${bName} ${t}`; }
       else { jEl.value = `GAJI STRUKTURAL ${bName.toUpperCase()} ${t}`; lEl.value = `${bName} ${t}`; }
-      if (ttdEl) ttdEl.value = calcNextMonthTtd(b, t);
+      if (ttdEl && !(GAJI_PERIODE_META[jenis]?.isThrOnly)) ttdEl.value = calcNextMonthTtd(b, t);
     };
 
     window.submitGajiPeriode = async (e, editId = '') => {
@@ -4161,7 +4215,7 @@
             <div><label class="block font-bold mb-1">Jabatan / Fungsional</label><input id="gr-jab" value="${escAttr(r?.jabatan || '')}" class="w-full p-2 rounded-xl border border-slate-200"/></div>
             <div><label class="block font-bold mb-1">NIDN / NUPTK</label><input id="gr-nidn" value="${escAttr(r?.nidn || '')}" class="w-full p-2 rounded-xl border border-slate-200 font-mono"/></div>
           </div>
-          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600">Masukkan <b>angka bulat positif</b> saja — komponen bertanda <b class="text-rose-600">(-) Potongan</b> otomatis dikurangi dari Penerimaan Netto.</div>
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600">Masukkan <b>angka bulat positif</b> saja — komponen bertanda <b class="text-rose-600">(-) Potongan</b> otomatis dikurangi dari Penerimaan Netto. Perubahan nominal di sini hanya berlaku untuk periode aktif (untuk permanen, ubah di <b>Master Pegawai</b>).</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${compInputs}</div>
         </div>
         <div class="px-6 py-4 border-t border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -4669,6 +4723,7 @@
     }
 
     window.previewSlipGajiBatch = (overrideIds = null) => {
+      if (!canEditGaji()) return showToast('Akses ditolak: Role Anda hanya mode lihat.', 'error');
       const { per, rows } = getTargetSlipsForExport(overrideIds);
       if (!per || !rows.length) return showToast('Tidak ada data slip untuk dicetak.', 'warn');
       const signers = getGajiSigners(per);
@@ -4694,6 +4749,7 @@
     };
 
     window.exportSlipGajiPDF = async (overrideIds = null) => {
+      if (!canEditGaji()) return showToast('Akses ditolak: Role Anda hanya mode lihat.', 'error');
       try {
         const { per, rows } = getTargetSlipsForExport(overrideIds);
         if (!per || !rows.length) return showToast('Tidak ada data slip untuk dibuat PDF.', 'warn');
@@ -4826,6 +4882,7 @@
     };
 
     window.exportRekapGajiPDF = async () => {
+      if (!canEditGaji()) return showToast('Akses ditolak: Role Anda hanya mode lihat.', 'error');
       try {
         const per = getActiveGajiPeriode();
         if (!per) return showToast('Pilih periode gaji terlebih dahulu.', 'warn');
@@ -4887,6 +4944,7 @@
     };
 
     window.exportRekapGajiExcel = () => {
+      if (!canEditGaji()) return showToast('Akses ditolak: Role Anda hanya mode lihat.', 'error');
       const per = getActiveGajiPeriode();
       if (!per) return showToast('Pilih periode gaji terlebih dahulu.', 'warn');
       const rows = getFilteredGajiRincian(per.id);
@@ -4934,6 +4992,7 @@
     };
 
     window.exportSlipGajiExcel = (overrideIds = null) => {
+      if (!canEditGaji()) return showToast('Akses ditolak: Role Anda hanya mode lihat.', 'error');
       const { per, rows } = getTargetSlipsForExport(overrideIds);
       if (!per || !rows.length) return showToast('Tidak ada data slip untuk diekspor.', 'warn');
       const signers = getGajiSigners(per);
@@ -5070,7 +5129,7 @@
             return `<button type="button" data-idx="${idx}" title="${escAttr(g.label)} • Progress ${prog}% • Terealisasi ${rp(g.terbayar)}" class="w-full text-left flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-50 transition border border-transparent hover:border-slate-200">
               <span class="inline-flex items-center gap-1.5 min-w-0">
                 <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${g.color}"></span>
-                <span class="font-bold text-slate-700 truncate">${idx + 1}. ${escHtml(g.label)}</span>
+                <span class="font-bold text-slate-700 leading-snug">${idx + 1}. ${escHtml(g.label)}</span>
               </span>
               <span class="shrink-0 whitespace-nowrap font-semibold text-slate-500">${prog > 0 ? `<span class="text-emerald-700 font-extrabold">${prog}%</span> • ` : ''}${sharePct}% (${g.count.toLocaleString('id-ID')})</span>
             </button>`;
@@ -5099,11 +5158,11 @@
       const dash = getFilteredDashData(scope, yr);
       const series = dash.series;
       const palette = {
-        all: { line: '#1E6F73', fill: 'rgba(30,111,115,0.12)', d1: '#C4E833', d2: '#FBA96C' },
-        pembangunan: { line: '#268B78', fill: 'rgba(196,232,51,0.22)', d1: '#C4E833', d2: '#1E6F73' },
-        wisuda: { line: '#4F46E5', fill: 'rgba(79,70,229,0.14)', d1: '#4F46E5', d2: '#6EE7E7' },
-        ijazah: { line: '#D97706', fill: 'rgba(245,158,11,0.18)', d1: '#F59E0B', d2: '#FBA96C' }
-      }[scope] || { line: '#1E6F73', fill: 'rgba(30,111,115,0.12)', d1: '#C4E833', d2: '#FBA96C' };
+        all: { line: '#0F5C61', fill: 'rgba(15,92,97,0.10)', d1: '#0F766E', d2: '#CBD5E1' },
+        pembangunan: { line: '#0F766E', fill: 'rgba(15,118,110,0.10)', d1: '#0F766E', d2: '#CBD5E1' },
+        wisuda: { line: '#1D4ED8', fill: 'rgba(29,78,216,0.10)', d1: '#1D4ED8', d2: '#CBD5E1' },
+        ijazah: { line: '#B45309', fill: 'rgba(180,83,9,0.10)', d1: '#B45309', d2: '#CBD5E1' }
+      }[scope] || { line: '#0F5C61', fill: 'rgba(15,92,97,0.10)', d1: '#0F766E', d2: '#CBD5E1' };
 
       const emptyBox = $('chart-trend-empty'), emptyTxt = $('chart-trend-empty-text');
       if (emptyTxt) emptyTxt.textContent = yr ? `Belum ada realisasi pemasukan pada tahun ${yr}` : 'Belum ada realisasi pemasukan dalam 6 bulan terakhir';
@@ -5278,6 +5337,8 @@
         if (typeof selStart === 'number') el.setSelectionRange(selStart, selStart);
       }
     }
+    let _debRenderTmr = null;
+    window.debounceRender = (ms = 150) => { clearTimeout(_debRenderTmr); _debRenderTmr = setTimeout(render, ms); };
     window.render = render;
 
     (async () => {
