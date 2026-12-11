@@ -239,6 +239,7 @@
       gajiPeriodeId: '',
       _gajiSetupMissing: false,
       gajiSigners: { ...DEFAULT_GAJI_SIGNERS, ...(JSON.parse(localStorage.getItem('sikeu_gaji_signers') || '{}')) },
+      gajiThrPct: { muslim: 100, nasrani: 70, ...(JSON.parse(localStorage.getItem('sikeu_gaji_thr_pct') || '{}')) },
       instansi: {
         nama_aplikasi: 'SIKEU USWIM',
         nama_yayasan: 'Yayasan Wiyata Mandala',
@@ -2451,6 +2452,29 @@
     <div class="bento-outer"><div class="text-xs font-bold text-slate-600 mb-1">Kelompok THR Muslim</div><div class="bento-inner text-lg font-extrabold text-emerald-700">${masterMuslimCnt.toLocaleString('id-ID')} Orang</div></div>
     <div class="bento-outer"><div class="text-xs font-bold text-slate-600 mb-1">Kelompok THR Nasrani</div><div class="bento-inner text-lg font-extrabold text-indigo-700">${masterNasraniCnt.toLocaleString('id-ID')} Orang</div></div>
   </div>
+  ${canEdit ? `
+  <div class="bento-outer mb-5 bg-slate-50/70">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+      <div>
+        <div class="text-xs font-extrabold text-[#0F4C52] uppercase tracking-wide mb-0.5">Pengaturan Persentase THR Otomatis (Dari Total Gaji Master)</div>
+        <p class="text-[11px] text-slate-500">Ubah persentase lalu klik <b>Terapkan ke Master THR</b> untuk menghitung ulang otomatis nominal THR seluruh pegawai berdasarkan Gaji Bulanan (Netto) di Master.</p>
+      </div>
+      <div class="flex flex-wrap items-end gap-2.5 shrink-0">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">THR Muslim (%)</label>
+          <input id="thr-pct-muslim" type="number" min="0" max="500" step="1" value="${Number(state.gajiThrPct?.muslim ?? 100)}" class="w-24 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-extrabold text-emerald-700 text-center"/>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">THR Nasrani (%)</label>
+          <input id="thr-pct-nasrani" type="number" min="0" max="500" step="1" value="${Number(state.gajiThrPct?.nasrani ?? 70)}" class="w-24 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-extrabold text-indigo-700 text-center"/>
+        </div>
+        <label class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-slate-200 text-[11px] font-semibold text-slate-700 cursor-pointer">
+          <input id="thr-pct-sync-per" type="checkbox" checked class="w-3.5 h-3.5 accent-[#0F5C61]"/> Update periode THR yg ada
+        </label>
+        <button type="button" id="btn-apply-thr-pct" onclick="applyThrPercentageToMaster()" class="px-4 py-2 rounded-xl bg-[#0F5C61] hover:bg-[#0D4A4E] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm"><i data-lucide="percent" class="w-3.5 h-3.5"></i> Terapkan ke Master THR</button>
+      </div>
+    </div>
+  </div>` : ''}
   <div class="bento-outer">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
       <div class="flex flex-wrap items-center gap-2">
@@ -4040,6 +4064,58 @@
       }
       showToast('Pejabat penandatangan gaji & slip diperbarui!');
       render();
+    };
+
+    window.applyThrPercentageToMaster = async () => {
+      if (!canEditGaji()) return showToast('Akses ditolak.', 'error');
+      const pctMuslim = Math.max(0, Math.min(500, Number($('thr-pct-muslim')?.value ?? 100)));
+      const pctNasrani = Math.max(0, Math.min(500, Number($('thr-pct-nasrani')?.value ?? 70)));
+      const alsoSyncPeriods = Boolean($('thr-pct-sync-per')?.checked);
+      const btn = $('btn-apply-thr-pct');
+      if (btn) { btn.disabled = true; btn.textContent = 'Menghitung...'; }
+      try {
+        state.gajiThrPct = { muslim: pctMuslim, nasrani: pctNasrani };
+        localStorage.setItem('sikeu_gaji_thr_pct', JSON.stringify(state.gajiThrPct));
+
+        const updates = [];
+        (state.pegawaiGaji || []).forEach(p => {
+          if (p.is_bpjs_baris || p.aktif === false) return;
+          const baseNetto = calcGajiBreakdown({ ...p, thr_default: 0 }, true).netto;
+          const pct = p.agama === 'Muslim' ? pctMuslim : (p.agama === 'Nasrani' ? pctNasrani : 0);
+          const newThr = Math.round((baseNetto * pct) / 100);
+          p.thr_default = newThr;
+          updates.push({ id: p.id, thr_default: newThr, updated_at: new Date().toISOString() });
+        });
+
+        if (!IS_PREVIEW && sb) {
+          for (let i = 0; i < updates.length; i += 25) {
+            await Promise.all(updates.slice(i, i + 25).map(u => sbExec(sb.from('pegawai_gaji_master').update({ thr_default: u.thr_default, updated_at: u.updated_at }).eq('id', u.id))));
+          }
+          if (alsoSyncPeriods) {
+            const thrPers = (state.gajiPeriode || []).filter(per => per.jenis_periode !== 'reguler');
+            for (const per of thrPers) {
+              const elig = (state.pegawaiGaji || []).filter(pg => shouldIncludePegawaiInPeriode(pg, per));
+              await sbExec(sb.from('gaji_rincian').delete().eq('periode_id', per.id));
+              const rows = elig.map((pg, idx) => buildGajiRowPayload(pg, per, idx));
+              if (rows.length) await batchInsertGaji('gaji_rincian', rows);
+            }
+          }
+          await syncSupabase();
+        } else if (alsoSyncPeriods) {
+          const thrPers = (state.gajiPeriode || []).filter(per => per.jenis_periode !== 'reguler');
+          thrPers.forEach(per => {
+            state.gajiRincian = (state.gajiRincian || []).filter(r => r.periode_id !== per.id);
+            const elig = (state.pegawaiGaji || []).filter(pg => shouldIncludePegawaiInPeriode(pg, per));
+            elig.forEach((pg, idx) => state.gajiRincian.push({ id: 'gr' + Date.now() + '_' + idx, ...buildGajiRowPayload(pg, per, idx) }));
+          });
+        }
+        showToast(`Master THR diperbarui! (Muslim ${pctMuslim}%, Nasrani ${pctNasrani}% untuk ${updates.length} pegawai)`);
+        render();
+      } catch (err) {
+        console.error(err);
+        showToast('Gagal menerapkan persentase THR: ' + (err?.message || 'Error'), 'error');
+        if (btn) { btn.disabled = false; btn.textContent = 'Terapkan ke Master THR'; }
+      }
     };
 
     function calcNextMonthTtd(bulan, tahun) {
