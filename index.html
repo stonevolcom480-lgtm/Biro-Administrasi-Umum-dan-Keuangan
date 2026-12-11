@@ -1423,6 +1423,7 @@
       const dash = getFilteredDashData(scope, yr);
       const { pembTags, wsdTags, activeIjazah, lunasIjazahCnt, masukPemb, masukWsd, masukIjazah, totalTagihan, totalMasuk, totalPiutang, belumLunasCnt, antrean, persen, monthCard, jurusanGroups } = dash;
       const canPemb = canEditJenis('pembangunan'), canWsd = canEditJenis('wisuda'), canIjz = canEditJenis('ijazah');
+      const canExportDash = scope === 'all' ? isMahakuasa() : canExportJenis(scope);
       const canQuickInput = scope === 'ijazah' ? canIjz : (scope === 'wisuda' ? canWsd : (scope === 'pembangunan' ? canPemb : (canPemb || canWsd || canIjz)));
       const quickInputIsIjazah = scope === 'ijazah' || (scope === 'all' && !canPemb && !canWsd && canIjz);
       const defaultInputJenis = (scope === 'wisuda' || (!canPemb && canWsd)) ? 'wisuda' : 'pembangunan';
@@ -1451,7 +1452,10 @@
             <div class="text-sm font-bold text-slate-800">Rincian Pelunasan Semua Jurusan (${jurusanGroups.length} Prodi)</div>
             <div class="text-[11px] text-slate-500">Diurutkan otomatis dari progress pelunasan tertinggi</div>
           </div>
-          <span class="text-xs font-semibold text-slate-500">Total: ${jurusanTotal.toLocaleString('id-ID')} ${jurusanUnit}</span>
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs font-semibold text-slate-500 mr-1">Total: ${jurusanTotal.toLocaleString('id-ID')} ${jurusanUnit}</span>
+            ${canExportDash ? `<button onclick="exportDashboardJurusanPNG()" title="Unduh Tabel sebagai Gambar PNG" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10.5px] font-bold inline-flex items-center gap-1"><i data-lucide="image" class="w-3 h-3"></i> PNG</button><button onclick="exportDashboardJurusanPDF()" title="Unduh Tabel sebagai PDF" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-[10.5px] font-bold inline-flex items-center gap-1"><i data-lucide="file-text" class="w-3 h-3"></i> PDF</button>` : ''}
+          </div>
         </div>
         <div class="bento-inner h-72 overflow-auto p-0">
           <table class="w-full text-left text-xs tbl-data">
@@ -1473,7 +1477,10 @@
     <div class="lg:col-span-5 bento-outer ${th.kpiBg}">
       <div class="flex items-center justify-between gap-2 mb-3">
         <div class="text-sm font-bold text-slate-800">Komposisi Jurusan (${scope === 'all' ? 'Semua Kategori' : jenisLabel(scope)})</div>
-        <span class="text-[11px] font-semibold text-slate-500">${jurusanGroups.length} Prodi</span>
+        <div class="flex items-center gap-1.5">
+          <span class="text-[11px] font-semibold text-slate-500">${jurusanGroups.length} Prodi</span>
+          ${canExportDash ? `<button onclick="exportChartPNG('chart-jurusan', 'Komposisi Jurusan (${escAttr(scope === 'all' ? 'Semua Kategori' : jenisLabel(scope))})')" title="Unduh Grafik PNG" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10.5px] font-bold inline-flex items-center gap-1"><i data-lucide="image" class="w-3 h-3"></i> PNG</button>` : ''}
+        </div>
       </div>
       <div class="bento-inner h-[360px] flex flex-col gap-3">
         <div class="h-40 w-full relative shrink-0"><canvas id="chart-jurusan"></canvas></div>
@@ -1507,6 +1514,7 @@
           <option value="" class="text-slate-800" ${yr === '' ? 'selected' : ''}>Semua Periode</option>
           ${years.map(y => `<option value="${escAttr(y)}" class="text-slate-800" ${yr === y ? 'selected' : ''}>Tahun ${escHtml(y)}</option>`).join('')}
         </select>
+        ${canExportDash ? `<button onclick="exportDashboardPDF()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="file-down" class="w-4 h-4"></i> Export PDF</button>` : ''}
         ${canQuickInput ? `<div class="hidden sm:block h-7 w-px bg-white/25 mx-0.5"></div><button onclick="${quickInputIsIjazah ? 'openIjazahModal()' : `openInputModal('${defaultInputJenis}')`}" class="px-4 py-2 rounded-xl bg-white text-[#0F4C52] text-xs font-bold hover:bg-slate-50 flex items-center gap-1.5 shadow-sm"><i data-lucide="plus" class="w-4 h-4"></i> ${quickInputIsIjazah ? 'Input Ijazah' : 'Input Tagihan'}</button>` : ''}
       </div>
     </div>
@@ -1582,7 +1590,10 @@
 
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-6">
     <div class="lg:col-span-7 bento-outer ${th.kpiBg}">
-      <div class="text-sm font-bold text-slate-800 mb-3">${escHtml(chartTrendTitle)}</div>
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="text-sm font-bold text-slate-800">${escHtml(chartTrendTitle)}</div>
+        ${canExportDash ? `<button onclick="exportChartPNG('chart-trend', '${escAttr(chartTrendTitle)}')" title="Unduh Grafik PNG" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10.5px] font-bold inline-flex items-center gap-1 shrink-0"><i data-lucide="image" class="w-3 h-3"></i> PNG</button>` : ''}
+      </div>
       <div class="bento-inner h-72 relative">
         <canvas id="chart-trend"></canvas>
         <div id="chart-trend-empty" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center p-4">
@@ -1596,7 +1607,10 @@
     <div class="lg:col-span-5 bento-outer ${th.kpiBg}">
       <div class="flex items-center justify-between gap-2 mb-3">
         <div class="text-sm font-bold text-slate-800">${scope === 'ijazah' ? 'Komposisi Jurusan Ijazah' : 'Status Pelunasan'}</div>
-        ${scope === 'ijazah' ? `<span class="text-[11px] font-semibold text-slate-500">${jurusanGroups.length} Prodi</span>` : ''}
+        <div class="flex items-center gap-1.5">
+          ${scope === 'ijazah' ? `<span class="text-[11px] font-semibold text-slate-500">${jurusanGroups.length} Prodi</span>` : ''}
+          ${canExportDash ? `<button onclick="exportChartPNG('chart-donut', '${escAttr(scope === 'ijazah' ? 'Komposisi Jurusan Ijazah' : 'Status Pelunasan')}')" title="Unduh Grafik PNG" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10.5px] font-bold inline-flex items-center gap-1"><i data-lucide="image" class="w-3 h-3"></i> PNG</button>` : ''}
+        </div>
       </div>
       ${scope === 'ijazah' ? `
       <div class="bento-inner h-72 flex items-center gap-3">
@@ -3956,6 +3970,202 @@
       } catch (err) { showToast('Gagal Export PDF: ' + err.message, 'error'); }
     };
 
+    // --- EXPORT DASHBOARD (PNG & PDF) ---
+    function canvasWithWhiteBg(srcCanvas, titleText = '') {
+      const padX = 24, topH = titleText ? 54 : 20, padB = 20;
+      const out = document.createElement('canvas');
+      out.width = srcCanvas.width + padX * 2;
+      out.height = srcCanvas.height + topH + padB;
+      const ctx = out.getContext('2d');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, out.width, out.height);
+      if (titleText) {
+        ctx.fillStyle = '#0F172A';
+        ctx.font = 'bold 22px Inter, sans-serif';
+        ctx.fillText(titleText, padX, 34);
+        ctx.fillStyle = '#64748B';
+        ctx.font = '13px Inter, sans-serif';
+        ctx.fillText(`${instKampus()} • Dicetak ${new Date().toLocaleDateString('id-ID')}`, padX, 52);
+      }
+      ctx.drawImage(srcCanvas, padX, topH);
+      return out;
+    }
+
+    function downloadCanvasPng(canvas, filename) {
+      const safeName = filename.replace(/[^a-zA-Z0-9._-]+/g, '_').replace(/_+/g, '_');
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png', 1.0);
+      a.download = safeName;
+      document.body.appendChild(a); a.click();
+      setTimeout(() => document.body.removeChild(a), 500);
+    }
+
+    window.exportChartPNG = (canvasId, title) => {
+      const scope = state.dashScope;
+      if (!(scope === 'all' ? isMahakuasa() : canExportJenis(scope))) return showToast('Akses ditolak: Role Anda tidak memiliki izin ekspor.', 'error');
+      const el = $(canvasId);
+      if (!el) return showToast('Grafik belum siap.', 'warn');
+      const composed = canvasWithWhiteBg(el, title);
+      downloadCanvasPng(composed, `${title}_${slugSingkatan()}.png`);
+    };
+
+    window.exportDashboardJurusanPNG = () => {
+      const scope = state.dashScope, yr = state.dashYear || '';
+      if (!(scope === 'all' ? isMahakuasa() : canExportJenis(scope))) return showToast('Akses ditolak.', 'error');
+      const dash = getFilteredDashData(scope, yr);
+      const rows = dash.jurusanGroups || [];
+      if (!rows.length) return showToast('Belum ada data jurusan.', 'warn');
+      const w = 1100, rowH = 34, hdrH = 92, thH = 38, footH = 42;
+      const c = document.createElement('canvas');
+      c.width = w; c.height = hdrH + thH + rows.length * rowH + footH + 24;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = '#0F172A'; ctx.font = 'bold 20px Inter, sans-serif';
+      ctx.fillText(`RINCIAN PELUNASAN PER JURUSAN (${scope === 'all' ? 'SEMUA KATEGORI' : jenisLabel(scope).toUpperCase()})`, 28, 36);
+      ctx.fillStyle = '#475569'; ctx.font = '13px Inter, sans-serif';
+      ctx.fillText(`${instKampus()}${yr ? ` • Periode ${yr}` : ''} • ${rows.length} Program Studi`, 28, 58);
+
+      let y = hdrH;
+      ctx.fillStyle = '#0F4C52'; ctx.fillRect(28, y, w - 56, thH);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 12px Inter, sans-serif';
+      const cols = [42, 430, 560, 740, 920];
+      ctx.fillText('No & Program Studi', cols[0], y + 23);
+      ctx.fillText('Jumlah', cols[1], y + 23);
+      ctx.fillText('Progress Lunas', cols[2], y + 23);
+      ctx.fillText('Terealisasi', cols[3], y + 23);
+      ctx.fillText('Sisa Piutang', cols[4], y + 23);
+      y += thH;
+
+      let totCnt = 0, totLunas = 0, totBayar = 0, totSisa = 0;
+      rows.forEach((g, idx) => {
+        const sisa = Math.max(0, g.tagihan - g.terbayar);
+        const prog = g.progressPct ?? (g.count ? Math.round((g.lunasCount / g.count) * 100) : 0);
+        totCnt += g.count; totLunas += g.lunasCount; totBayar += g.terbayar; totSisa += sisa;
+        ctx.fillStyle = idx % 2 === 0 ? '#FFFFFF' : '#F8FAFC';
+        ctx.fillRect(28, y, w - 56, rowH);
+        ctx.strokeStyle = '#E2E8F0'; ctx.strokeRect(28, y, w - 56, rowH);
+        ctx.fillStyle = '#0F172A'; ctx.font = 'bold 12px Inter, sans-serif';
+        ctx.fillText(`${idx + 1}. ${String(g.label || '').slice(0, 42)}`, cols[0], y + 21);
+        ctx.font = '12px Inter, sans-serif';
+        ctx.fillText(g.count.toLocaleString('id-ID'), cols[1], y + 21);
+        ctx.fillStyle = prog >= 80 ? '#047857' : '#B45309';
+        ctx.fillText(`${prog}% (${g.lunasCount} lunas)`, cols[2], y + 21);
+        ctx.fillStyle = '#0F5C61'; ctx.font = 'bold 12px Inter, sans-serif';
+        ctx.fillText(rp(g.terbayar), cols[3], y + 21);
+        ctx.fillStyle = sisa > 0 ? '#C2410C' : '#047857';
+        ctx.fillText(rp(sisa), cols[4], y + 21);
+        y += rowH;
+      });
+      ctx.fillStyle = '#F1F5F9'; ctx.fillRect(28, y, w - 56, footH);
+      ctx.strokeStyle = '#CBD5E1'; ctx.strokeRect(28, y, w - 56, footH);
+      ctx.fillStyle = '#0F172A'; ctx.font = 'bold 13px Inter, sans-serif';
+      ctx.fillText(`TOTAL (${rows.length} Prodi)`, cols[0], y + 26);
+      ctx.fillText(totCnt.toLocaleString('id-ID'), cols[1], y + 26);
+      ctx.fillText(`${totCnt ? Math.round((totLunas / totCnt) * 100) : 0}% (${totLunas} lunas)`, cols[2], y + 26);
+      ctx.fillText(rp(totBayar), cols[3], y + 26);
+      ctx.fillText(rp(totSisa), cols[4], y + 26);
+      downloadCanvasPng(c, `Rincian_Jurusan_${scope}_${slugSingkatan()}.png`);
+    };
+
+    window.exportDashboardJurusanPDF = async () => {
+      const scope = state.dashScope, yr = state.dashYear || '';
+      if (!(scope === 'all' ? isMahakuasa() : canExportJenis(scope))) return showToast('Akses ditolak.', 'error');
+      try {
+        const dash = getFilteredDashData(scope, yr);
+        const rows = dash.jurusanGroups || [];
+        if (!rows.length) return showToast('Belum ada data jurusan.', 'warn');
+        const jsPDF = await ensurePdfReady();
+        const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+        const katLbl = scope === 'all' ? 'SEMUA KATEGORI' : jenisLabel(scope).toUpperCase();
+        const startY = drawRekapPdfKop(doc, `RINCIAN PELUNASAN PER PROGRAM STUDI - ${katLbl}${yr ? ` (${yr})` : ''}`);
+        const totCnt = rows.reduce((s, g) => s + g.count, 0);
+        const totLunas = rows.reduce((s, g) => s + g.lunasCount, 0);
+        const totBayar = rows.reduce((s, g) => s + g.terbayar, 0);
+        const totSisa = rows.reduce((s, g) => s + Math.max(0, g.tagihan - g.terbayar), 0);
+        doc.autoTable({
+          startY, theme: 'grid', showFoot: 'lastPage',
+          styles: { fontSize: 8.5, cellPadding: 2.3, lineColor: [203, 213, 225], lineWidth: 0.2 },
+          headStyles: { fillColor: [15, 76, 82], textColor: 255 },
+          footStyles: { fillColor: [241, 245, 249], textColor: [15, 23, 42], fontStyle: 'bold' },
+          head: [['No', 'Program Studi', 'Jumlah', 'Lunas & Progress', 'Terealisasi', 'Sisa Piutang']],
+          body: rows.map((g, idx) => {
+            const prog = g.progressPct ?? (g.count ? Math.round((g.lunasCount / g.count) * 100) : 0);
+            return [idx + 1, g.label, g.count.toLocaleString('id-ID'), `${prog}% (${g.lunasCount.toLocaleString('id-ID')} lunas)`, rp(g.terbayar), rp(Math.max(0, g.tagihan - g.terbayar))];
+          }),
+          foot: [['', `TOTAL (${rows.length} Prodi)`, totCnt.toLocaleString('id-ID'), `${totCnt ? Math.round((totLunas / totCnt) * 100) : 0}% (${totLunas.toLocaleString('id-ID')} lunas)`, rp(totBayar), rp(totSisa)]]
+        });
+        downloadPdfBlob(doc, `Rincian_Jurusan_${scope}_${slugSingkatan()}.pdf`);
+      } catch (err) { showToast('Gagal Export PDF: ' + err.message, 'error'); }
+    };
+
+    window.exportDashboardPDF = async () => {
+      const scope = state.dashScope, yr = state.dashYear || '';
+      if (!(scope === 'all' ? isMahakuasa() : canExportJenis(scope))) return showToast('Akses ditolak: Role Anda tidak memiliki izin ekspor.', 'error');
+      try {
+        const dash = getFilteredDashData(scope, yr);
+        const jsPDF = await ensurePdfReady();
+        const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+        const katLbl = scope === 'all' ? 'SEMUA KATEGORI' : jenisLabel(scope).toUpperCase();
+        let y = drawRekapPdfKop(doc, `RINGKASAN KEUANGAN KAMPUS - ${katLbl}${yr ? ` (PERIODE ${yr})` : ''}`);
+
+        const kpis = [
+          ['Total Pemasukan', rp(dash.totalMasuk), `${dash.persen}% dari ${rp(dash.totalTagihan)}`],
+          [scope === 'ijazah' ? 'Alumni Ambil Ijazah' : 'Sisa Piutang', scope === 'ijazah' ? `${dash.lunasIjazahCnt} Orang` : rp(dash.totalPiutang), `${dash.belumLunasCnt} belum lunas`],
+          ['Antrean Verifikasi', String(dash.antrean), dash.antrean === 0 ? 'Semua terverifikasi' : 'Menunggu validasi'],
+          [dash.monthCard.title, rp(dash.monthCard.amount), dash.monthCard.sub]
+        ];
+        kpis.forEach(([lbl, val, sub], idx) => {
+          const x = 14 + idx * 68;
+          doc.setFillColor(248, 250, 252); doc.setDrawColor(226, 232, 240);
+          doc.roundedRect(x, y, 64, 20, 2, 2, 'FD');
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(7.5); doc.setTextColor(100, 116, 139);
+          doc.text(lbl, x + 3, y + 5.5);
+          doc.setFontSize(10.5); doc.setTextColor(15, 23, 42);
+          doc.text(val, x + 3, y + 12.2);
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(7); doc.setTextColor(71, 85, 105);
+          doc.text(String(sub || '').slice(0, 34), x + 3, y + 17.2);
+        });
+        y += 24;
+
+        const c1 = $('chart-trend'), c2 = $('chart-donut'), c3 = $('chart-jurusan');
+        if (c1 && c2) {
+          const img1 = canvasWithWhiteBg(c1).toDataURL('image/png', 1.0);
+          const img2 = canvasWithWhiteBg(c2).toDataURL('image/png', 1.0);
+          const has3 = Boolean(c3 && scope !== 'ijazah');
+          const w1 = has3 ? 115 : 175, w2 = has3 ? 75 : 85;
+          doc.setDrawColor(226, 232, 240);
+          doc.rect(14, y, w1, 62); doc.addImage(img1, 'PNG', 15, y + 2, w1 - 2, 58);
+          doc.rect(14 + w1 + 4, y, w2, 62); doc.addImage(img2, 'PNG', 14 + w1 + 5, y + 2, w2 - 2, 58);
+          if (has3) {
+            const img3 = canvasWithWhiteBg(c3).toDataURL('image/png', 1.0);
+            doc.rect(14 + w1 + w2 + 8, y, 71, 62); doc.addImage(img3, 'PNG', 14 + w1 + w2 + 9, y + 2, 69, 58);
+          }
+          y += 67;
+        }
+
+        const rows = dash.jurusanGroups || [];
+        if (rows.length) {
+          const totCnt = rows.reduce((s, g) => s + g.count, 0);
+          const totLunas = rows.reduce((s, g) => s + g.lunasCount, 0);
+          const totBayar = rows.reduce((s, g) => s + g.terbayar, 0);
+          const totSisa = rows.reduce((s, g) => s + Math.max(0, g.tagihan - g.terbayar), 0);
+          doc.autoTable({
+            startY: y, theme: 'grid', showFoot: 'lastPage',
+            styles: { fontSize: 8, cellPadding: 2, lineColor: [203, 213, 225], lineWidth: 0.2 },
+            headStyles: { fillColor: [15, 76, 82], textColor: 255 },
+            footStyles: { fillColor: [241, 245, 249], textColor: [15, 23, 42], fontStyle: 'bold' },
+            head: [['No', 'Program Studi', 'Jumlah', 'Lunas & Progress', 'Terealisasi', 'Sisa Piutang']],
+            body: rows.map((g, idx) => {
+              const prog = g.progressPct ?? (g.count ? Math.round((g.lunasCount / g.count) * 100) : 0);
+              return [idx + 1, g.label, g.count.toLocaleString('id-ID'), `${prog}% (${g.lunasCount.toLocaleString('id-ID')} lunas)`, rp(g.terbayar), rp(Math.max(0, g.tagihan - g.terbayar))];
+            }),
+            foot: [['', `TOTAL (${rows.length} Prodi)`, totCnt.toLocaleString('id-ID'), `${totCnt ? Math.round((totLunas / totCnt) * 100) : 0}% (${totLunas.toLocaleString('id-ID')} lunas)`, rp(totBayar), rp(totSisa)]]
+          });
+        }
+        downloadPdfBlob(doc, `Dashboard_${scope}_${slugSingkatan()}.pdf`);
+      } catch (err) { showToast('Gagal Export PDF Dashboard: ' + err.message, 'error'); }
+    };
+
     // --- HANDLERS MODUL GAJI STRUKTURAL, THR & EXPORT SLIP ---
     async function batchInsertGaji(table, rows) {
       const inserted = [];
@@ -5448,4 +5658,18 @@
   </script>
 </body>
 
-</html>
+</html><!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIKEU USWIM - Sistem Informasi Keuangan Kampus</title>
+  <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E6F73'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23C4E833' font-family='sans-serif' font-weight='800' font-size='26'%3EUS%3C/text%3E%3C/svg%3E" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/
